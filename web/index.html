@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff8ea">
+  <meta name="referrer" content="no-referrer">
   <meta name="description" content="Explore open hackathons across India, discover technology opportunities, and find an open-source project to join.">
   <title>IndiaMonitor — Opportunity atlas</title>
   <link rel="icon" type="image/svg+xml" href="compass.svg">
@@ -41,15 +42,16 @@
       </nav>
       <div class="mast-actions">
         <button id="askScout" class="header-scout" type="button" aria-label="Ask the scout" aria-keyshortcuts="/" title="Ask scout (/)"><svg class="icon" aria-hidden="true"><use href="#i-scout"/></svg><span>Ask scout</span></button>
-        <button class="post" id="post" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Post a problem</button>
+        <button class="post" id="post" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Start a project</button>
       </div>
     </div>
   </header>
   <main class="wrap">
     <section id="overview" aria-labelledby="atlas-title" class="atlas-head">
       <div class="hero-copy">
+        <p class="edition"><span aria-hidden="true"></span> India’s technology and collaboration directory</p>
         <h1 id="atlas-title">Opportunity atlas.</h1>
-        <p>Find hackathons by city, explore tech jobs, and join community projects across India.</p>
+        <p>Discover hackathons across India and <a href="#projects">find a project to build together</a>.</p>
       </div>
       <dl class="atlas-stats" aria-label="Open hackathon statistics">
         <div><dt><svg class="icon" aria-hidden="true"><use href="#i-calls"/></svg>Open calls</dt><dd id="totalOpen">—</dd></div>
@@ -60,6 +62,13 @@
     </section>
 
     <section id="live-map" tabindex="-1" aria-label="Hackathon atlas" class="atlas">
+      <div class="workspace-top">
+        <h2>Explore hackathons</h2>
+        <div class="atlas-viewbar" role="group" aria-label="Atlas view" hidden id="atlasViewbar">
+          <button type="button" id="atlasMapView" aria-pressed="true">Map and listings</button>
+          <button type="button" id="atlasListView" aria-pressed="false">Listings only</button>
+        </div>
+      </div>
       <section class="cartography" aria-labelledby="map-heading">
         <div class="map-toolbar"><div class="figure-title"><h2 id="map-heading">Hackathon map</h2></div>
           <button type="button" id="shareMap" class="map-region"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>Copy map link</span></button>
@@ -69,13 +78,14 @@
         <div class="map-pane">
           <div id="eventMap" aria-label="Interactive hackathon map of India"></div>
           <button id="resetMap" class="reset-map" type="button"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Fit India</button>
+          <button type="button" id="searchMapArea" class="search-map-area" hidden>Search this map area</button>
           <section class="city-sheet" id="citySheet" aria-label="Selected city" hidden>
             <div><span class="over">Selected city</span><h3 id="cityName"></h3><p id="citySummary"></p></div>
             <button id="cityListings" type="button">Browse listings</button><button id="dismissCity" type="button" aria-label="Close city details">×</button>
           </section>
           <div id="mapStatus" role="status"></div>
         </div>
-        <div class="map-caption"><span><i aria-hidden="true"></i> Open calls by city</span><span>Approximate city locations</span></div>
+        <div class="map-caption"><span><i aria-hidden="true"></i> Open calls by city</span><span>Approximate city locations · <a href="https://surveyofindia.gov.in/">Official maps</a></span></div>
       </section>
       <section class="scout-panel" id="atlas-scout" aria-labelledby="scout-title">
         <div class="scout-top"><span class="scout-badge"><svg class="icon" aria-hidden="true"><use href="#i-scout"/></svg></span><h2 id="scout-title">Atlas scout</h2><button type="button" class="scout-help" data-scout="Help" aria-label="Show scout commands">?</button></div>
@@ -88,22 +98,27 @@
         <div class="scout-examples" aria-label="Suggested scout requests">
           <button type="button" data-scout="Show online events ending this week">Online this week</button>
           <button type="button" data-scout="Find Andhra Pradesh opportunities">Andhra Pradesh</button>
-          <button type="button" data-scout="Show tech jobs">Tech jobs</button>
+          <button type="button" data-scout="Compare Mumbai and Bengaluru">Compare cities</button>
         </div>
         <p id="scoutReply" role="status"></p>
       </section>
       <section class="dispatch" aria-labelledby="directory-title">
-        <div class="directory-heading"><h2 id="directory-title">Event directory</h2><button type="button" id="clearAtlas">Clear filters</button></div>
+        <div class="directory-heading"><h2 id="directory-title">Listings</h2><button type="button" id="clearAtlas">Clear filters</button></div>
         <div class="atlas-filters">
           <label class="search-field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search hackathons</span><input type="search" id="atlasSearch" placeholder="Event, city, or organizer"></label>
           <label class="select-field"><span class="sr-only">Show opportunities</span><select id="mission"><option value="all">All opportunities</option><option value="ap">Andhra Pradesh first</option><option value="mapped">Mapped cities</option><option value="inperson">In person or hybrid</option><option value="offline">In person only</option><option value="hybrid">Hybrid only</option><option value="online">Online only</option></select></label>
           <label class="select-field"><span class="sr-only">Event end date</span><select id="deadlineFilter"><option value="0">Any end date</option><option value="1">Next 24 hours</option><option value="7">Next 7 days</option><option value="30">Next 30 days</option></select></label>
         </div>
         <p id="scoutReport" aria-live="polite">Loading open listings…</p>
+        <button type="button" id="clearMapArea" hidden>Clear map area filter</button>
         <div id="eventList" tabindex="0" aria-label="Hackathon listings"></div>
         <p id="atlasTime" role="status">Checking Unstop…</p>
       </section>
     </section>
+<section class="build-strip" aria-labelledby="build-title">
+  <div><h2 id="build-title">Build together</h2><p>Pick a project, agree on a first task, and share a tested contribution.</p></div>
+  <a class="primary" href="#projects">Find a project</a><a href="#knowledge">How to contribute</a>
+</section>
 <section id="tech-desk" class="desk-section" aria-labelledby="deskTitle" tabindex="-1">
   <div class="desk-heading">
     <div><p class="desk-kicker">The reading room</p><h2 id="deskTitle">Technology desk</h2></div>
@@ -163,15 +178,21 @@
   </div>
 </section>
 
+    <section id="privacy" class="desk-section" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy and data requests</h2>
+      <p>Atlas Scout processes commands in your browser. Map searches appear in the page address and can be included in links you share. Use city names or topics and keep personal information out of searches.</p>
+      <p>Project proposals, display names, and contributions appear on the public board. GitHub handles sign-in and discussions on the public site. A self-hosted board stores the display name and text you submit.</p>
+      <p>Keep contact details, government ID numbers, and private records out of public submissions. For a correction, removal, or privacy concern, ask the operator for a private channel before sharing details.</p>
+    </section>
   </main>
   <footer class="site-footer wrap">
     <a class="brand" href="#overview"><img src="compass.svg" width="27" height="27" alt="">IndiaMonitor</a>
     <span>India’s community opportunity atlas</span>
     <a id="source" href="https://github.com/Dineshjnld/India">Project source ↗</a>
-    <a href="#overview">Back to top ↑</a>
+    <a href="#privacy">Privacy and data requests</a>
   </footer>
   <dialog id="editor" aria-labelledby="formTitle"><form id="entry">
-    <p class="kicker">COMMUNITY BOARD</p><h2 id="formTitle">Post a problem</h2>
+    <p class="kicker">COMMUNITY BOARD</p><h2 id="formTitle">Start a project</h2>
     <label>Display name<input name="author" autocomplete="nickname" maxlength="80" required></label>
     <div id="projectFields">
       <label>Project title<input name="title" maxlength="150"></label>
@@ -180,7 +201,7 @@
       <label>First contribution<input name="task" maxlength="500"></label>
     </div>
     <label id="bodyLabel" for="bodyText">Problem statement</label><textarea id="bodyText" name="body" required maxlength="3000" rows="4"></textarea>
-    <small>Your submission is public. Display names are self-reported.</small>
+    <small>Your display name and submission will appear on the public board. Keep private information out.</small>
     <p id="formError" role="alert"></p>
     <div class="form-actions"><button class="primary">Publish</button><button type="button" id="cancel">Cancel</button></div>
   </form></dialog>

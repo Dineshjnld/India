@@ -49,3 +49,4 @@
   #eventMap .geo-label.water {font-size:11px}
   #eventMap .leaflet-control-scale {margin-bottom:1px}
 }
+#eventMap .context-place { color: #465c57; font: 550 10px/18px system-ui,sans-serif; letter-spacing: 0; text-shadow: 0 1px #fffaf0, 1px 0 #fffaf0, -1px 0 #fffaf0 }

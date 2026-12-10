@@ -74,7 +74,7 @@ function openEditor(id) {
   form.reset();
   $('projectFields').hidden = Boolean(id);
   for (const field of ['title','skills','task']) form.elements[field].required = !id;
-  $('formTitle').textContent = id ? 'Add a contribution' : 'Post a problem';
+  $('formTitle').textContent = id ? 'Add a contribution' : 'Start a project';
   $('bodyLabel').textContent = id ? 'Progress, question or pull request link' : 'Problem statement and intended outcome';
   $('formError').textContent = '';
   $('editor').showModal();
