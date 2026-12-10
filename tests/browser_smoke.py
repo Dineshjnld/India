@@ -118,7 +118,14 @@ def check_edition(browser, url, public):
             expect(page.locator("#status")).to_contain_text("GitHub unavailable")
         for width in ([320, viewport["width"]] if public else [viewport["width"]]):
             page.set_viewport_size({**viewport, "width": width})
-            assert page.locator("html").evaluate("(e) => e.scrollWidth <= window.innerWidth + 1"), f"Overflow at {width}px"
+            page.evaluate("document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))")
+            overflow = page.evaluate("""() => {
+                if (document.documentElement.scrollWidth <= innerWidth + 1) return [];
+                return [...document.querySelectorAll('body *')].filter(el =>
+                    !el.closest('.leaflet-container') && el.getBoundingClientRect().right > innerWidth + 1
+                ).slice(0, 10).map(el => el.tagName + '.' + el.getAttribute('class'));
+            }""")
+            assert page.locator("html").evaluate("(e) => e.scrollWidth <= window.innerWidth + 1"), f"Overflow at {width}px: {overflow}"
         page.keyboard.press("/")
         expect(page.locator("#scoutPrompt")).to_be_focused()
 

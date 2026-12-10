@@ -124,3 +124,10 @@
   .atlas-stats dt { font-size: .68rem }
   .atlas-head h1 { font-size: clamp(2.55rem,13vw,3rem) }
 }
+
+.atlas-head h1 { overflow-wrap: anywhere }
+.atlas-filters { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+@media (max-width: 365px) {
+  .atlas-stats dt { white-space: normal }
+  .atlas-stats > div { min-width: 0 }
+}

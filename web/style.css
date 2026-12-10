@@ -97,3 +97,9 @@ dialog small { display: block; margin-block: 6px; color: var(--muted) }
   .header-scout { width: 27px }
   .post { padding-inline: 7px; gap: 4px }
 }
+
+@media (max-width: 365px) {
+  .main-nav a { font-size: .75rem }
+  .main-nav { flex-wrap: wrap }
+  .mast-actions { flex-wrap: wrap; justify-content: flex-end; min-width: 0 }
+}
