@@ -3,12 +3,19 @@ const node = (tag, text) => Object.assign(document.createElement(tag), {textCont
 const map = L.map('eventMap',{scrollWheelZoom:false,minZoom:3,maxZoom:12});
 const countryBounds = [[6,66],[36,99]];
 map.fitBounds(countryBounds);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',{
-  attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>'
-}).addTo(map);
-fetch('india-outline.json').then(r=>r.json()).then(shape=>{
-  L.geoJSON(shape,{interactive:false,style:{color:'#85b49b',weight:1,opacity:.8,fillColor:'#4d896b',fillOpacity:.16}}).addTo(map);
-}).catch(()=>{});
+map.attributionControl.addAttribution('<a href="https://www.naturalearthdata.com/">Natural Earth</a>');
+fetch('regional-map.json').then(r=>r.json()).then(region=>{
+  L.geoJSON(region,{interactive:false,style:({properties:p})=>p.boundary
+    ? {color:'#7ca2a9',weight:.85,opacity:.7}
+    : {color:p.india?'#b4d9d7':'#52747e',weight:p.india?1.6:.8,fillColor:p.india?'#375e65':'#223f4c',fillOpacity:1}
+  }).addTo(map);
+}).catch(()=>{element('mapStatus').textContent='Basemap unavailable · use the event list';});
+for(const [lat,lon,title] of [[24,78,'INDIA'],[30,69,'PAKISTAN'],[32,90,'CHINA'],[7,68,'ARABIAN SEA'],[13,90,'BAY OF BENGAL'],[7,81,'SRI LANKA']]){
+  L.marker([lat,lon],{interactive:false,keyboard:false,icon:L.divIcon({
+    className:'geo-label',html:title,iconSize:[112,18],iconAnchor:[56,9]})
+  }).addTo(map);
+}
+element('resetMap').onclick=()=>map.fitBounds(countryBounds);
 const markers=L.markerClusterGroup({
   maxClusterRadius:32,showCoverageOnHover:false,animate:false,
   iconCreateFunction(cluster){
@@ -32,6 +39,9 @@ function render() {
   const mission=element('mission').value;
   const query=element('atlasSearch').value.trim().toLowerCase();
   const open=snapshot.events.filter(e=>Date.parse(e.end)>Date.now());
+  element('totalOpen').textContent=open.length;
+  element('totalCities').textContent=new Set(open.filter(e=>e.point).map(cityKey)).size;
+  element('totalOnline').textContent=open.filter(e=>e.mode==='online').length;
   let candidates=open.filter(e=>[e.title,e.host,e.city,e.state].join(' ').toLowerCase().includes(query));
   let fallback=false;
   if(mission==='ap'){
@@ -53,7 +63,7 @@ function render() {
     const key=cityKey(e);
     if(key){if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e);}
     const card=node('article','');card.className='event-card'+(key && selectedCity===key?' active':'');
-    card.append(node('em',e.mode.toUpperCase()+' · '+(e.mode==='online'?'Online':e.city||e.state||'Location pending')),node('h3',e.title),node('p',e.host+' · Ends '+date(e.end)));
+    card.append(node('em',e.mode==='online'?'ONLINE':e.mode.toUpperCase()+' · '+(e.city||e.state||'Location pending')),node('h3',e.title),node('p',e.host+' · Ends '+date(e.end)));
     if(key){
       const button=node('button','Locate');
       button.onclick=()=>{map.setView(e.point,8);selectCity(key);};card.append(button);
@@ -79,14 +89,15 @@ element('mission').onchange=changeObjective;
 element('atlasSearch').oninput=()=>{selectedCity='';render();};
 const remote='https://raw.githubusercontent.com/Dineshjnld/India/main/web/hackathon-map.json';
 async function refresh(){
-  for(const url of [remote,'hackathon-map.json']){
+  const sources=document.documentElement.hasAttribute('data-public')?[remote,'hackathon-map.json']:['hackathon-map.json'];
+  for(const url of sources){
     try {
       const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(10000)});
       if(!r.ok)continue;
       const data=await r.json();
       if(!Array.isArray(data.events)||!Date.parse(data.checked))continue;
       if(!snapshot || Date.parse(data.checked)>=Date.parse(snapshot.checked))snapshot=data;
-      refreshFailed=url!==remote;render();return;
+      refreshFailed=url!==sources[0];render();return;
     } catch {}
   }
   refreshFailed=true;
