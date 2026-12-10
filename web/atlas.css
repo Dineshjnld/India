@@ -1,10 +1,6 @@
-.atlas-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; padding-block: clamp(26px,3.3vw,52px) clamp(24px,2.5vw,40px); position: relative; isolation: isolate }
-.atlas-head::before { content: ''; position: absolute; inset: 0 0 0 40%; z-index: -1; background: radial-gradient(ellipse at 85% 45%, #ef9c342b, transparent 74%); pointer-events: none }
-.hero-copy .kicker { display: flex; align-items: center; gap: 11px }
-.kicker-line { width: 24px; height: 2px; background: var(--saffron) }
-.kicker-slash { color: #9daca0 }
-.atlas-head h1 { font: 500 clamp(3.35rem,5.7vw,5.8rem)/1.07 Georgia, 'Times New Roman', serif; letter-spacing: -.066em; margin: 7px 0 8px }
-.atlas-head h1 span { color: var(--orange) }
+.atlas-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; padding-block: clamp(20px,2.5vw,36px) clamp(18px,2vw,28px); position: relative; isolation: isolate }
+.atlas-head::before { content: ''; position: absolute; inset: 0 0 0 40%; z-index: -1; background: radial-gradient(ellipse at 85% 65%, #ef9c3417, transparent 74%); pointer-events: none }
+.atlas-head h1 { font: 600 clamp(3.25rem,5.8vw,5.65rem)/.98 var(--display); letter-spacing: -.04em; margin: 0 0 9px }
 .hero-copy>p { font-size: clamp(.92rem,1.05vw,1.08rem); color: var(--muted); max-width: 70ch }
 .atlas-stats { display: flex; flex-shrink: 0; margin-bottom: 3px }
 .atlas-stats>div { display: flex; flex-direction: column-reverse; align-items: flex-start; border-left: 1px solid #c2ccbf; padding-inline: clamp(12px,1.8vw,30px) }
@@ -12,14 +8,13 @@
 .atlas-stats dt { display: flex; align-items: center; gap: 5px; color: #486054; font-size: clamp(.68rem,.85vw,.84rem); font-weight: 550; white-space: nowrap }
 .atlas-stats dt .icon { width: 14px; height: 14px }
 .atlas-stats dd { font: 600 clamp(35px,3.2vw,54px)/1.07 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.045em; margin-bottom: 7px }
-.atlas { display: grid; grid-template-columns: minmax(0,1.63fr) minmax(340px,1fr); grid-template-rows: auto 1fr; grid-template-areas: "map scout" "map directory"; gap: 14px 18px; align-items: stretch }
-.cartography,.dispatch { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; overflow: hidden }
+.atlas { display: grid; grid-template-columns: minmax(0,1.85fr) minmax(340px,1fr); grid-template-rows: auto 1fr; grid-template-areas: "map scout" "map directory"; gap: 14px 18px; align-items: stretch }
+.cartography,.dispatch { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; overflow: hidden }
 .cartography { grid-area: map; display: flex; flex-direction: column; min-width: 0 }
 .map-toolbar,.map-caption,.figure-title,.map-region,.reset-map,.directory-heading,.scout-top,.scout-examples { display: flex; align-items: center }
 .map-toolbar,.map-caption { padding: 12px clamp(12px,1.45vw,24px); justify-content: space-between; gap: 12px }
 .map-toolbar { min-height: 51px; border-bottom: 1px solid var(--line) }
 .figure-title,.map-region { gap: 10px }
-.fig-no { padding-right: 10px; border-right: 1px solid var(--line); color: var(--orange); font: 600 .66rem/1.4 var(--mono); letter-spacing: .05em }
 .map-toolbar h2 { font-size: 1.38rem; letter-spacing: -.025em }
 .map-region { color: var(--teal); font-size: .73rem; gap: 5px; min-height: 30px; padding: 4px 7px; background: transparent; border-color: transparent }
 .map-region:hover { background: #eef2e9; border-color: var(--line) }
@@ -27,8 +22,8 @@
 #shareFallback label { flex: 1; color: var(--muted); font-size: .74rem }
 #shareFallback input { display: block; width: 100%; font-size: .82rem }
 .map-region .icon { width: 15px; height: 15px }
-.map-pane { position: relative; flex: 1; min-height: 415px; isolation: isolate; background: #d8eae6 }
-#eventMap { position: absolute; inset: 0; z-index: 0; background: #d8eae6 }
+.map-pane { position: relative; flex: 1; min-height: 415px; isolation: isolate; background: #dce9ef }
+#eventMap { position: absolute; inset: 0; z-index: 0; background: #dce9ef }
 .reset-map { position: absolute; z-index: 1; top: 12px; right: 12px; min-height: 34px; gap: 6px; padding: 6px 10px; border-color: #adbfb0; color: var(--teal); font-size: .75rem; box-shadow: 0 1px 4px #173f3214 }
 .reset-map .icon { width: 15px; height: 15px }
 .map-caption { min-height: 40px; border-top: 1px solid var(--line); font-size: .73rem; color: var(--muted) }
@@ -70,7 +65,7 @@
 #scoutReport,#atlasTime { color: var(--muted); font-size: .72rem; line-height: 1.45 }
 #scoutReport { padding-block: 10px 8px }
 #atlasTime { padding: 7px 0; border-top: 1px solid var(--line); margin-top: auto }
-#eventList { position: relative; overflow-y: auto; height: clamp(160px,22vh,270px); min-height: 0; flex-grow: 1; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: #a5b9aa transparent; border-top: 1px solid var(--line) }
+#eventList { position: relative; overflow-y: auto; height: clamp(180px,26vh,310px); min-height: 0; flex-grow: 1; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: #a5b9aa transparent; border-top: 1px solid var(--line) }
 #eventList>p { font-size: .85rem; color: var(--muted); margin: 12px 0 }
 #eventList>button { margin-bottom: 12px; font-size: .8rem }
 .event-card { padding: 11px 5px 10px 2px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
@@ -117,7 +112,7 @@
   .scout-examples button { padding-inline: 6px }
 }
 
-.fig-no,.map-region { white-space: nowrap }
+.map-region { white-space: nowrap }
 @media(max-width:365px) {
   .map-toolbar,.figure-title { gap: 7px }
   .map-region { padding: 3px; font-size: .65rem; gap: 3px }
@@ -131,4 +126,16 @@
 @media (max-width: 365px) {
   .atlas-stats dt { white-space: normal }
   .atlas-stats > div { min-width: 0 }
+}
+
+.atlas-empty { padding: 18px 3px }
+.atlas-empty p { color: var(--muted); font-size: .85rem; margin-block: 5px 9px }
+.event-card { transition: background-color .16s ease, box-shadow .16s ease }
+.event-card:focus-within { background-color: #fff3de }
+#scoutForm:focus-within { box-shadow: 0 0 0 2px #ffb368 }
+#scoutForm button,.scout-examples button,.reset-map,.map-region { transition: background-color .15s ease, color .15s ease }
+@media (max-width:760px) {
+  .dispatch { min-height: 0 }
+  #eventList { max-height: min(55dvh, 440px); overflow-y: auto }
+  .event-actions button,.event-actions a { padding-block: 9px }
 }

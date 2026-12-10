@@ -187,8 +187,9 @@ function drawPins(items) {
       icon:L.divIcon({className:'city-marker',html:String(events.length),iconSize:[26,26]})});
     pin.bindTooltip(make('span',name),{direction:'top',offset:[0,-12]});
     pin.on('click',() => {selectCity(key); el('cityListings').focus({preventScroll:true});});
-    pins.set(key,pin); markers.addLayer(pin);
+    pins.set(key,pin);
   }
+  markers.addLayers([...pins.values()]);
   scheduleLabels();
 }
 
