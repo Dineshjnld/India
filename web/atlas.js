@@ -9,7 +9,13 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',{
 fetch('india-outline.json').then(r=>r.json()).then(shape=>{
   L.geoJSON(shape,{interactive:false,style:{color:'#85b49b',weight:1,opacity:.8,fillColor:'#4d896b',fillOpacity:.16}}).addTo(map);
 }).catch(()=>{});
-const markers=L.layerGroup().addTo(map);
+const markers=L.markerClusterGroup({
+  maxClusterRadius:32,showCoverageOnHover:false,animate:false,
+  iconCreateFunction(cluster){
+    const count=cluster.getAllChildMarkers().reduce((n,m)=>n+m.options.eventCount,0);
+    return L.divIcon({className:'city-marker metro-cluster',html:String(count),iconSize:[32,32]});
+  }
+}).addTo(map);
 let snapshot;
 let selectedCity='';
 let refreshFailed=false;
@@ -58,7 +64,7 @@ function render() {
   for(const [key,events] of groups){
     const first=events[0];
     const icon=L.divIcon({className:'city-marker',html:String(events.length),iconSize:[26,26]});
-    const marker=L.marker(first.point,{icon,title:first.city+' · '+events.length+' listings'}).addTo(markers);
+    const marker=L.marker(first.point,{icon,eventCount:events.length,title:first.city+' · '+events.length+' listings'}).addTo(markers);
     marker.bindTooltip(node('span',first.city+' · '+events.length));
     marker.on('click',()=>{selectCity(key);});
   }
