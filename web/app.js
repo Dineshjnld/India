@@ -45,29 +45,6 @@ async function get(url) {
   if (!response.ok) throw Error(response.status);
   return response.json();
 }
-async function drawMap() {
-  const canvas = document.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
-  const rings = await get('basemap.json');
-  function paint() {
-    const {width:w,height:h} = canvas.getBoundingClientRect();
-    const dpr = devicePixelRatio || 1;
-    canvas.width=w*dpr; canvas.height=h*dpr; ctx.scale(dpr,dpr);
-    const s = h/31;
-    const xy = (x,y)=>[w*.52+(x-80)*s*.95,h*.55-(y-21)*s];
-    ctx.lineWidth=.7; ctx.strokeStyle='#537762';ctx.fillStyle='#2b5543';
-    for(const ring of rings) {
-      ctx.beginPath();ring.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](...xy(x,y)));ctx.closePath();ctx.fill();ctx.stroke();
-    }
-    ctx.fillStyle='#83a48a';
-    for(let x=4;x<w;x+=12) for(let y=4;y<h;y+=12) ctx.fillRect(x,y,1,1);
-    const [x,y]=xy(80.52,16.54);
-    ctx.strokeStyle='#b2dc7c';ctx.fillStyle='#d8fb98';
-    for(const r of [14,28,42]){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();}
-    ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();ctx.font='12px monospace';ctx.fillText('AMARAVATI',x+12,y-7);
-  }
-  new ResizeObserver(paint).observe(canvas);paint();
-}
 let activeProject;
 let requestId;
 function openEditor(id) {
@@ -122,4 +99,4 @@ events.onmessage=event=>{
 };
 events.onerror=()=>{$('connection').textContent='Reconnecting';$('status').textContent='Disconnected · retrying automatically';};
 }
-drawMap().catch(()=>{});
+

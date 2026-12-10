@@ -167,7 +167,7 @@ async def lifecycle(app):
 
 async def asset(request):
     name = request.match_info.get("name") or "index.html"
-    if name not in {"index.html", "app.js", "style.css", "basemap.json"}:
+    if name not in {"index.html", "app.js", "style.css", "basemap.json", "atlas.js", "atlas.css", "india-outline.json", "hackathon-map.json"}:
         raise web.HTTPNotFound()
     return web.FileResponse(ROOT / "web" / name)
 
@@ -178,6 +178,7 @@ app.router.add_get("/api/events", stream)
 app.router.add_post("/api/projects", publish)
 app.router.add_post(r"/api/projects/{project:\d+}/notes", publish)
 app.router.add_get("/", asset)
+app.router.add_static("/vendor/", ROOT / "web" / "vendor")
 app.router.add_get("/{name}", asset)
 if __name__ == "__main__":
     web.run_app(app, port=int(os.getenv("PORT", "3000")), handler_cancellation=True)
