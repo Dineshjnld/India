@@ -1,6 +1,7 @@
-.atlas-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; padding-block: clamp(26px,3.3vw,52px) clamp(24px,2.5vw,40px) }
+.atlas-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; padding-block: clamp(26px,3.3vw,52px) clamp(24px,2.5vw,40px); position: relative; isolation: isolate }
+.atlas-head::before { content: ''; position: absolute; inset: 0 0 0 40%; z-index: -1; background: radial-gradient(ellipse at 85% 45%, #ef9c342b, transparent 74%); pointer-events: none }
 .hero-copy .kicker { display: flex; align-items: center; gap: 11px }
-.kicker-line { width: 24px; height: 2px; background: var(--orange) }
+.kicker-line { width: 24px; height: 2px; background: var(--saffron) }
 .kicker-slash { color: #9daca0 }
 .atlas-head h1 { font: 500 clamp(3.35rem,5.7vw,5.8rem)/1.07 Georgia, 'Times New Roman', serif; letter-spacing: -.066em; margin: 7px 0 8px }
 .atlas-head h1 span { color: var(--orange) }
@@ -39,20 +40,20 @@
 .city-sheet p { color: var(--muted); font-size: .75rem }
 #dismissCity { position: absolute; right: 2px; top: 2px; border: 0; padding: 0; width: 28px; height: 28px; font-size: 20px; line-height: 1; background: transparent }
 #cityListings { margin-left: auto; flex-shrink: 0; font-size: .73rem; background: var(--teal); color: white; border-color: transparent }
-.scout-panel { grid-area: scout; align-self: start; isolation: isolate; position: relative; overflow: hidden; padding: 16px 19px 17px; background: #193f36; color: #fff9ea; border-radius: 10px }
-.scout-panel::before { content: ''; position: absolute; z-index: -1; inset: 0 0 0 45%; opacity: .6; pointer-events: none; background: repeating-radial-gradient(ellipse at 115% -30%, transparent 0 11px, #aaceaa2b 12px, transparent 13px 21px); mask-image: linear-gradient(90deg, transparent, black 50%) }
+.scout-panel { grid-area: scout; align-self: start; isolation: isolate; position: relative; overflow: hidden; padding: 16px 19px 17px; background: var(--navy); color: #fff9ea; border-radius: 10px }
+.scout-panel::before { content: ''; position: absolute; z-index: -1; inset: 0 0 0 45%; opacity: .43; pointer-events: none; inset: -55px -30px auto auto; width: 220px; aspect-ratio: 1; border: 2px solid #ffe5b27a; border-radius: 50%; background: radial-gradient(circle, #233b65 0 9%, transparent 9% 62%, #233b65 62% 67%, transparent 67%), repeating-conic-gradient(from 0deg, #ffe5b27a 0deg 1deg, transparent 1deg 15deg); mask-image: linear-gradient(90deg, transparent, black 75%) }
 .scout-top { gap: 9px }
 .scout-top h2 { font-size: 1.6rem; letter-spacing: -.02em }
 .scout-badge { display: grid; place-content: center; color: #ffc294; width: 28px; height: 28px; border: 1px solid #84aa914f; border-radius: 7px }
-.scout-help { margin-left: auto; border: 1px solid #86a297; background: #1a4038; color: #e4eddf; width: 26px; height: 26px; padding: 0; border-radius: 50%; font: 600 .83rem Georgia, serif }
+.scout-help { margin-left: auto; border: 1px solid #86a297; background: #243b62; color: #e4eddf; width: 26px; height: 26px; padding: 0; border-radius: 50%; font: 600 .83rem Georgia, serif }
 .scout-description { margin: 5px 0 11px; color: #d3e1d4; font-size: .82rem }
 #scoutForm { display: flex; padding: 4px; background: #fffef7; border: 1px solid #c2cdbd; border-radius: 6px; min-height: 40px }
 #scoutPrompt { width: 100%; flex: 1; border: none; background: transparent; color: var(--ink); padding: 4px 8px; font-size: .86rem }
-#scoutForm button { display: grid; place-content: center; width: 32px; min-height: 31px; padding: 0; border: 0; border-radius: 4px; background: #f5a16b; color: #3e2b1e }
+#scoutForm button { display: grid; place-content: center; width: 32px; min-height: 31px; padding: 0; border: 0; border-radius: 4px; background: #ffad55; color: #3e2b1e }
 #scoutForm button:hover { background: #ffb885 }
 .scout-examples { gap: 5px; flex-wrap: wrap; margin-top: 9px }
-.scout-examples button { padding: 3px 8px; border: 1px solid #75988a; border-radius: 15px; background: #22483e; color: #f0f7e9; font-size: .69rem; font-weight: 500; line-height: 1.55 }
-.scout-examples button:hover,.scout-help:hover { background: #345b4d }
+.scout-examples button { padding: 3px 8px; border: 1px solid #75988a; border-radius: 15px; background: #253e65; color: #f0f7e9; font-size: .69rem; font-weight: 500; line-height: 1.55 }
+.scout-examples button:hover,.scout-help:hover { background: #345481 }
 #scoutReply:not(:empty) { padding-top: 9px; font-size: .79rem; color: #f4e2c5 }
 #scoutReply a { color: #fff3d6 }
 .scout-panel :focus-visible { outline-color: #ffc59d }

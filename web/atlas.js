@@ -48,8 +48,8 @@ function setupMap() {
   }).then(data => {
     L.geoJSON(data, {interactive:false, style:({properties:p}) => p.boundary
       ? {color:'#91a99d',weight:0.8,opacity:.95}
-      : {color:p.india ? '#62867b' : '#9bafa3', weight:p.india ? 1.45 : .8,
-         fillColor:p.india ? '#fcf7e7' : '#dbe3d5', fillOpacity:1}
+      : {color:p.india ? '#53816a' : '#9bafa3', weight:p.india ? 1.45 : .8,
+         fillColor:p.india ? '#fff1cf' : '#e5e8d9', fillOpacity:1}
     }).addTo(map);
   }).catch(() => {
     baseError = 'Geography unavailable. Use the directory for event locations.';

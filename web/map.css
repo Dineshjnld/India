@@ -1,7 +1,7 @@
 /* The atlas is drawn locally. Water, graticules and national boundaries remain visible without tiles. */
 #eventMap.leaflet-container {
   position:absolute; inset:0; z-index:0;
-  background:#d7e8e5;
+  background:#dce9ef;
   font-family:inherit;
 }
 #eventMap .leaflet-graticule-pane {pointer-events:none}
@@ -17,7 +17,7 @@
 }
 #eventMap .city-marker {
   display:grid;place-items:center; box-sizing:border-box; border:2px solid #fffbef; border-radius:50%;
-  background:#ae481e;color:#fff8e8;font:700 12px/1 ui-monospace,Consolas,monospace;
+  background:#ac4810;color:#fff8e8;font:700 12px/1 ui-monospace,Consolas,monospace;
   box-shadow:0 0 0 3px #b45a292b,0 2px 5px #4b443c3b; text-align:center;
 }
 #eventMap .city-marker::after {content:"";position:absolute;inset:-5px;border-radius:50%}
@@ -29,7 +29,7 @@
 #eventMap .city-caption[data-side=right] {left:calc(100% + 6px)}
 #eventMap .city-caption[data-side=left] {right:calc(100% + 6px)}
 #eventMap .city-marker:is(:hover,.selected) {background:#663215;box-shadow:0 0 0 4px #cc7d4599}
-#eventMap .metro-cluster {outline:1px dashed #bc6934;outline-offset:2px;background:#96401b}
+#eventMap .metro-cluster {outline:1px dashed #bc6934;outline-offset:2px;background:#953b10}
 #eventMap .leaflet-bar {overflow:hidden; border:1px solid #8fa9a1;box-shadow:0 2px 5px #284e4622;border-radius:5px}
 #eventMap .leaflet-bar a {display:grid;place-items:center; width:32px;height:32px;color:#214a43;background:#fffef6;font:600 20px/1 system-ui;text-decoration:none}
 #eventMap .leaflet-bar a:hover {background:#e6eee6}

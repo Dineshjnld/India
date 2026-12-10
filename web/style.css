@@ -6,13 +6,16 @@
   font-display: swap;
 }
 :root {
-  --paper: #f7f7f2;
-  --surface: #fffefa;
-  --ink: #1b302a;
-  --muted: #58675e;
-  --line: #d4dbd0;
-  --teal: #184c41;
-  --orange: #b94d24;
+  --paper: #fff8ea;
+  --surface: #fffdf8;
+  --ink: #172745;
+  --muted: #4e5e65;
+  --line: #ddd5c5;
+  --teal: #185a38;
+  --orange: #a64312;
+  --saffron: #f59a3e;
+  --flag-green: #197044;
+  --navy: #182c55;
   --display: 'Barlow Atlas', 'Arial Narrow', system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
   color: var(--ink);
@@ -42,7 +45,7 @@ h2,h3 { font: 600 2rem/1.1 var(--display) }
 .skip:focus { position: fixed; left: 12px; top: 8px; z-index: 2000; background: #fff; padding: 10px 15px }
 .symbols { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none }
 .icon { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
-.masthead { position: sticky; top: 0; z-index: 1010; background: var(--paper); border-bottom: 1px solid var(--line) }
+.masthead { border-top: 4px solid transparent; border-image: linear-gradient(90deg,var(--saffron) 33.33%,#fffcf4 33.33% 66.66%,var(--flag-green) 66.66%) 1; position: sticky; top: 0; z-index: 1010; background: var(--paper); box-shadow: inset 0 -1px var(--line) }
 .mast-inner { display: flex; align-items: center; gap: clamp(25px,4.3vw,70px); min-height: 65px }
 .brand { display: inline-flex; align-items: center; gap: 9px; font: 600 28px/1 var(--display); letter-spacing: -.04em; text-decoration: none; color: var(--ink); white-space: nowrap }
 .main-nav { display: flex; align-self: stretch; gap: clamp(16px,2.2vw,38px) }
