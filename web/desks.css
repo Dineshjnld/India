@@ -1,0 +1,98 @@
+.desk-section,.desk-feeds { margin-top: clamp(48px,6vw,88px) }
+.desk-kicker { margin: 0; color: var(--teal); font: 600 .69rem/1.4 var(--mono); letter-spacing: .13em; text-transform: uppercase }
+.desk-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 19px }
+.desk-heading h2 { margin-top: 4px; font: 600 clamp(2.1rem,4vw,3.2rem)/1 var(--display); letter-spacing: -.028em }
+.desk-deck { max-width: 44ch; color: var(--muted); font-size: .91rem; line-height: 1.55 }
+.desk-panel,.board-panel,.desk-feed-block,.field-guides article { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 9px }
+.desk-panel,.board-panel,.desk-feed-block { padding: clamp(16px,2.2vw,30px) }
+.desk-toolbar,.board-controls { display: flex; align-items: center; gap: 12px }
+.desk-toolbar { justify-content: space-between; flex-wrap: wrap }
+.desk-switches { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper) }
+.desk-switches button { min-height: 36px; padding: 5px 12px; border: 0; background: transparent; color: var(--muted); font-size: .85rem; font-weight: 600 }
+.desk-switches button:hover { background: #e3ebe1; color: var(--ink) }
+.desk-switches button[aria-pressed="true"],.board-action { background: var(--teal); color: white }
+.desk-search { position: relative; display: flex; align-items: center; min-width: 0 }
+.desk-search svg { position: absolute; left: 12px; width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 1.8; pointer-events: none }
+.desk-search input { width: 100%; min-height: 43px; padding-left: 36px; font-size: .9rem }
+.desk-toolbar .desk-search { width: clamp(205px,23vw,330px) }
+.desk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.desk-native { display: none }
+.desk-status,.desk-footnote { display: block; color: var(--muted); font: 400 .73rem/1.5 var(--mono) }
+.desk-status { margin: 17px 0 10px }
+.desk-footnote { margin: 12px 0 0 }
+#deskItems { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; column-gap: clamp(18px,3.5vw,50px); border-bottom: 1px solid var(--line) }
+.desk-listing,.board-card { min-width: 0; border-top: 1px solid var(--line); overflow-wrap: anywhere }
+.desk-listing summary,.board-card summary,.desk-provenance summary { position: relative; display: flex; align-items: flex-start; gap: 13px; padding: 17px 29px 17px 2px; list-style: none; cursor: pointer }
+.desk-listing summary::-webkit-details-marker,.board-card summary::-webkit-details-marker,.desk-provenance summary::-webkit-details-marker { display: none }
+.desk-listing summary::after,.board-card summary::after,.desk-provenance summary::after { content: ''; position: absolute; right: 6px; top: 23px; width: 7px; height: 7px; border: solid var(--teal); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
+.desk-listing[open] summary::after,.board-card[open] summary::after,.desk-provenance[open] summary::after { transform: rotate(225deg); margin-top: 4px }
+.desk-listing summary:hover strong,.board-card summary:hover strong,.feed-row:hover strong { color: var(--teal); text-decoration: underline; text-underline-offset: 3px }
+.desk-index { flex: none; margin-top: 3px; color: #5a7065; font: 400 .71rem/1.5 var(--mono); font-variant-numeric: tabular-nums }
+.listing-name { display: grid; justify-items: start; gap: 4px }
+.listing-name strong,.field-guides h3 { font: 600 1.4rem/1.12 var(--display); letter-spacing: -.012em }
+.listing-meta,.listing-body,.board-body,.field-guides article>p:not(.desk-kicker) { color: var(--muted); font-size: .88rem; line-height: 1.55 }
+.listing-body { padding: 0 14px 17px 32px }
+.listing-body small,.board-author { display: block; color: var(--muted); font: 400 .72rem/1.5 var(--mono) }
+.listing-body p,.board-body p { margin: 8px 0 12px; white-space: pre-wrap; overflow-wrap: anywhere }
+.desk-text-link,.desk-provenance a,.field-guides a { color: var(--teal); font-size: .85rem; font-weight: 650; text-decoration: underline; text-underline-offset: 3px }
+.desk-more { display: block; min-height: 40px; margin: 16px auto 0; color: var(--teal); font-size: .84rem }
+.desk-more:hover { background: #ebf0e9 }
+.desk-provenance { margin-top: 13px; border-block: 1px solid var(--line) }
+.desk-provenance summary { align-items: center; min-height: 43px; padding: 10px 26px 10px 0; color: var(--teal); font-size: .82rem; font-weight: 650 }
+.desk-provenance summary::after { top: 16px }
+.desk-provenance>div { max-width: 85ch; padding-bottom: 15px; color: var(--muted); font-size: .85rem }
+.desk-provenance p+p,.desk-provenance p+a { display: block; margin-top: 8px }
+.desk-empty { grid-column: 1/-1; padding: 24px max(10px,2%); background: var(--paper); border-top: 1px solid var(--line); color: var(--ink) }
+.desk-empty strong { font: 600 1.35rem/1.2 var(--display) }
+.desk-empty p { margin-top: 3px; color: var(--muted); font-size: .88rem }
+.board-layout { display: grid; grid-template-columns: minmax(0,1.85fr) minmax(230px,.85fr); align-items: start; gap: 16px }
+.board-controls .desk-search { flex: 1 }
+.board-region select,.desk-native select { min-height: 43px; max-width: 100%; font-size: .89rem }
+.region-tag { margin-bottom: 3px; padding: 2px 7px; background: #e9efe7; color: #315e4e; border-radius: 4px; font: 500 .68rem/1.5 var(--mono) }
+.board-card summary { padding-block: 16px }
+.board-body { padding: 0 15px 18px 2px }
+.board-body h4,.board-notes strong,.feature-task b { margin: 14px 0 3px; font-size: .8rem; font-weight: 700; color: var(--ink) }
+.board-action { min-height: 39px; font-size: .82rem }
+.board-author { margin-top: 9px }
+.board-notes { list-style: none; margin: 5px 0 13px; padding-left: 13px; border-left: 2px solid var(--line) }
+.board-notes p { margin: 3px 0 9px }
+.desk-feature { min-width: 0; padding: clamp(22px,2.7vw,38px); border: 1px solid #1c483c; border-radius: 9px; background: #234b40; color: #f6f7ee }
+.desk-feature .desk-kicker { color: #e7c68d }
+.desk-feature h3 { margin: 16px 0 9px; font: 600 clamp(1.9rem,2.7vw,2.9rem)/1.02 var(--display); letter-spacing: -.025em }
+.desk-feature>p:not(.desk-kicker),.feature-task p { color: #e6eae2; font-size: .9rem; line-height: 1.6 }
+.feature-task { margin: 23px 0 20px; padding-top: 14px; border-top: 1px solid #668276 }
+.feature-task b { color: #fffdf5 }
+.feature-task p { margin-top: 3px; font-size: .84rem }
+.desk-feature a { display: inline-block; color: #fffdf6; font-size: .86rem; font-weight: 650; text-underline-offset: 4px }
+.desk-feeds,.field-guides { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 16px }
+.desk-feed-block h2 { margin: 5px 0 18px; font-size: clamp(1.85rem,2.5vw,2.4rem) }
+.desk-feed-block h3 { margin: 20px 0 7px; font-family: inherit; font-size: .87rem; font-weight: 700 }
+.feed-row { display: grid; gap: 3px; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; overflow-wrap: anywhere }
+.feed-row span { color: var(--muted); font: 400 .72rem/1.5 var(--mono) }
+.feed-row strong { font: 600 1.18rem/1.2 var(--display) }
+.directory-links { display: grid; gap: 6px }
+.field-guides { grid-template-columns: repeat(3,minmax(0,1fr)); align-items: stretch }
+.field-guides article { display: flex; flex-direction: column; align-items: start; padding: clamp(17px,2.2vw,28px) }
+.field-guides h3 { margin: 15px 0 7px; font-size: 1.62rem }
+.field-guides a { margin-top: auto; padding-top: 15px }
+@media (max-width:800px) {
+  .board-layout { grid-template-columns: minmax(0,1.45fr) minmax(220px,1fr) }
+  .desk-toolbar .desk-search { width: auto; flex: 1 }
+  .desk-switches button { padding-inline: 8px }
+}
+@media (max-width:680px) {
+  .desk-heading { display: grid; gap: 9px }
+  .desk-deck { max-width: 55ch }
+  .desk-switches { display: none }
+  .desk-native { display: block }
+  .desk-native>span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .desk-native select,.desk-search input,.board-region select { font-size: 1rem }
+  .desk-toolbar,.board-controls { gap: 7px }
+  #deskItems,.desk-feeds,.field-guides,.board-layout { grid-template-columns: minmax(0,1fr) }
+  .desk-listing summary,.board-card summary { padding-block: 15px }
+  .field-guides article { padding: 21px }
+}
+@media (max-width:419px) {
+  .board-controls,.desk-toolbar { display: grid; grid-template-columns: minmax(0,1fr) }
+  .desk-native select,.board-region select { width: 100% }
+}

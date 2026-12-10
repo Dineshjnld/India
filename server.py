@@ -167,7 +167,12 @@ async def lifecycle(app):
 
 async def asset(request):
     name = request.match_info.get("name") or "index.html"
-    if name not in {"index.html", "app.js", "style.css", "basemap.json", "atlas.js", "atlas.css", "india-outline.json", "regional-map.json", "tech-desk.js", "tech-desk.json", "hackathon-map.json"}:
+    if name not in {
+        "index.html", "compass.svg", "style.css", "site.js", "site-actions.js",
+        "app.js", "public.js", "desk-ui.js", "desks.css", "tech-desk.js", "tech-desk.json",
+        "atlas.js", "atlas.css", "scout.js", "map.css", "hackathon-map.json",
+        "basemap.json", "india-outline.json", "regional-map.json",
+    }:
         raise web.HTTPNotFound()
     return web.FileResponse(ROOT / "web" / name)
 

@@ -1,7 +1,189 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IndiaMonitor · India</title><link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="atlas.css"><script defer src="vendor/leaflet.js"></script><script defer src="vendor/cluster.js"></script><script type="module" src="tech-desk.js"></script><script type="module" src="atlas.js"></script><script type="module" src="app.js"></script></head><body><a href="#live-map" class="skip">Skip to the live map</a>
-<header><a class="brand" href="#overview"><b aria-hidden="true">◎</b> IndiaMonitor</a><nav aria-label="Main"><a href="#live-map">Live map</a><a href="#projects">Projects</a><a href="#tech-desk">Tech desk</a><a href="#knowledge">Knowledge</a></nav><button class="post" id="post">Post a problem +</button></header>
-<main><section id="overview" class="atlas-head"><div class="over">OPPORTUNITY ATLAS</div><h1>India hackathon map<span>.</span></h1><p>Explore open hackathons across India and find a team to build with.</p><dl class="atlas-stats"><div><dt>Open calls</dt><dd id="totalOpen">—</dd></div><div><dt>Mapped cities</dt><dd id="totalCities">—</dd></div><div><dt>Online events</dt><dd id="totalOnline">—</dd></div></dl><span id="connection" hidden></span></section>
-<section id="live-map" tabindex="-1" aria-label="Hackathon atlas" class="atlas"><div class="map-pane"><div id="eventMap" aria-label="Interactive India hackathon map"></div><button id="resetMap" class="reset-map">Fit India</button><section class="city-sheet" id="citySheet" aria-label="Selected city" hidden><div><span class="over">Selected city</span><h3 id="cityName"></h3><p id="citySummary"></p></div><button id="cityListings">Browse listings</button><button id="dismissCity" aria-label="Close city details">×</button></section><div id="mapStatus" role="status"></div><div class="map-legend"><i></i> City cluster <span>· City-level locations</span></div></div>
-<div class="dispatch"><h2>Hackathon tracker</h2><p id="atlasTime" role="status">Checking source…</p><label for="mission">Show opportunities</label><select id="mission"><option value="all">All open calls</option><option value="ap">Find Andhra Pradesh opportunities</option><option value="mapped">Find in-person city events</option><option value="online">Find online hackathons</option></select><input type="search" id="atlasSearch" placeholder="Find an event, city or organizer" aria-label="Search hackathons"><p id="scoutReport" aria-live="polite"></p><div id="eventList" tabindex="0" aria-label="Hackathon listings"></div></div></section><section id="tech-desk" aria-labelledby="deskTitle"><h2 id="deskTitle">Technology desk</h2><p class="sub">Explore India-based tech jobs, upcoming contests, trending research and developer news.</p><div class="desk-controls"><label>Browse <select id="deskCategory"><option>Jobs</option><option>Competitions</option><option>Research</option><option>Developer news</option></select></label><label>Search <input id="deskQuery" type="search" placeholder="Title, publisher or topic"></label><a href="#live-map">Browse hackathons ↑</a></div><p id="deskStatus" role="status">Checking sources…</p><div id="deskItems"></div><details class="stack"><summary>IndiaMonitor technology and data sources</summary><p>The interactive map uses Leaflet and Leaflet.markercluster with bundled Natural Earth geometry. A Rust tracker checks Unstop registrations and maps known Indian cities every 20 minutes. The technology desk checks Stripe Careers, Codeforces, Hugging Face Daily Papers and DEV Community every two hours using Python. Research is ranked by community votes among sampled papers. DEV articles come from its weekly top feed.</p><p>The public edition uses GitHub Pages and Issues. The self-hosted edition uses aiohttp, SQLite and Server-Sent Events for immediate project updates.</p><a href="https://github.com/Dineshjnld/India">Explore the source and setup guide ↗</a></details></section><section class="featured" aria-labelledby="pilot"><div class="over">FEATURED COMMUNITY PROJECT · #1</div><h2 id="pilot">Build IndiaMonitor together</h2><p>Help a student turn a real problem from Andhra Pradesh into a first open-source contribution. Interview a problem owner, write a brief, and define how they will know the solution works.</p><a href="https://github.com/Dineshjnld/India/issues/1">Claim a first task on GitHub ↗</a></section><div class="columns"><section id="projects"><div class="over">COLLABORATION</div><h2>Project board</h2><p class="sub">Find a brief, pick a first task, and build in public.</p><div class="controls"><input id="search" type="search" aria-label="Search projects" placeholder="Search projects or skills…"><select aria-label="Region" id="region"><option>All regions</option><option>Andhra Pradesh</option><option>India-wide</option></select></div><div id="board" aria-live="polite"></div><small id="status"></small></section>
-<aside><section id="opportunities"><div class="over">DISCOVERY</div><h2>Opportunity radar</h2><p class="sub">Explore calls and deadlines at the source.</p><h3>India hackathon search</h3><div id="hackathons">Loading hackathons…</div><h3>Upcoming competitions</h3><div id="contests" aria-live="polite">Loading competitions…</div><a class="row" href="https://devfolio.co/hackathons"><em>Hackathon calendar</em><strong>Explore Devfolio hackathons ↗</strong></a><a class="row" href="https://www.sih.gov.in/"><em>Hackathons</em><strong>Smart India Hackathon ↗</strong></a><a class="row" href="https://innovateindia.mygov.in/"><em>Challenges & competitions</em><strong>MyGov Innovate India ↗</strong></a><a class="row" href="https://apsche.ap.gov.in/"><em>Andhra Pradesh</em><strong>APSCHE announcements ↗</strong></a></section><section id="news"><div class="over">TECHNOLOGY</div><h2>Trending now</h2><div id="headlines" aria-live="polite">Loading Hacker News…</div></section></aside></div>
-<section id="knowledge"><div class="over">HANDS-ON LEARNING</div><h2>Contributor field guide</h2><div class="guides"><article><em>Getting started</em><h3>Make your first contribution</h3><p>Choose a brief, discuss one small change, and open a pull request with evidence that it works.</p><a href="https://opensource.guide/how-to-contribute/">Read the open-source guide ↗</a></article><article><em>Collaboration</em><h3>Practice the GitHub workflow</h3><p>Learn branches, commits, and pull requests in a hands-on introductory exercise.</p><a href="https://github.com/skills/introduction-to-github">Start the exercise ↗</a></article><article><em>Public data</em><h3>Investigate a dataset</h3><p>Find a government dataset. Document its publisher, update date, license, and missing fields before building.</p><a href="https://www.data.gov.in/">Explore Indian datasets ↗</a></article></div></section></main><footer>IndiaMonitor · India <a id="source">Project source ↗</a></footer><dialog id="editor"><form id="entry"><h2 id="formTitle"></h2><label>Display name<input name="author" maxlength="80" required></label><div id="projectFields"><label>Project title<input name="title" maxlength="150"></label><label>Region<select name="region"><option>Andhra Pradesh</option><option>India-wide</option></select></label><label>Skills<input name="skills" maxlength="180"></label><label>First contribution<input name="task" maxlength="500"></label></div><label id="bodyLabel" for="bodyText">Problem statement</label><textarea id="bodyText" name="body" required maxlength="3000" rows="4"></textarea><small>Public submission · Display names are self-reported.</small><p id="formError" role="alert"></p><button class="primary">Publish</button> <button type="button" id="cancel">Cancel</button></form></dialog></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Explore open hackathons across India, discover technology opportunities, and find an open-source project to join.">
+  <title>IndiaMonitor — Opportunity atlas</title>
+  <link rel="icon" type="image/svg+xml" href="compass.svg">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="map.css">
+  <link rel="stylesheet" href="desks.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer src="vendor/cluster.js"></script>
+  <script type="module" src="site.js"></script>
+  <script type="module" src="tech-desk.js"></script>
+  <script type="module" src="atlas.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a href="#live-map" class="skip">Skip to the map</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-calls" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M7 3v6m10-6v6M3 12h18m-14 4h4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-scout" viewBox="0 0 24 24"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z"/><path d="m19 3 .7 2.3L22 6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 5-1.5 1.5a3.2 3.2 0 0 0 4.5 4.5l4-4a3.2 3.2 0 0 0 0-4.5m1-1.5 1.5-1.5a3.2 3.2 0 0 0-4.5-4.5l-4 4a3.2 3.2 0 0 0 0 4.5"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="mast-inner wrap">
+      <a class="brand" href="#overview" aria-label="IndiaMonitor home"><img src="compass.svg" width="34" height="34" alt="">IndiaMonitor</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#live-map" aria-current="location">Atlas</a><a href="#tech-desk">Tech desk</a><a href="#projects">Projects</a><a href="#knowledge">Field guide</a>
+      </nav>
+      <div class="mast-actions">
+        <button id="askScout" class="header-scout" type="button" aria-label="Ask the scout" aria-keyshortcuts="/" title="Ask scout (/)"><svg class="icon" aria-hidden="true"><use href="#i-scout"/></svg><span>Ask scout</span></button>
+        <button class="post" id="post" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Post a problem</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="overview" aria-labelledby="atlas-title" class="atlas-head">
+      <div class="hero-copy">
+        <div class="kicker"><span class="kicker-line"></span> COMMUNITY FIELD GUIDE <span class="kicker-slash">/</span> INDIA</div>
+        <h1 id="atlas-title">Opportunity atlas<span>.</span></h1>
+        <p>Discover hackathons, tech jobs, and community projects across India.</p>
+      </div>
+      <dl class="atlas-stats" aria-label="Open hackathon statistics">
+        <div><dt><svg class="icon" aria-hidden="true"><use href="#i-calls"/></svg>Open calls</dt><dd id="totalOpen">—</dd></div>
+        <div><dt><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Mapped cities</dt><dd id="totalCities">—</dd></div>
+        <div><dt><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Online events</dt><dd id="totalOnline">—</dd></div>
+      </dl>
+      <span id="connection" hidden></span>
+    </section>
+
+    <section id="live-map" tabindex="-1" aria-label="Hackathon atlas" class="atlas">
+      <section class="cartography" aria-labelledby="map-heading">
+        <div class="map-toolbar"><div class="figure-title"><span class="fig-no">FIG. 01</span><h2 id="map-heading">Hackathon map</h2></div>
+          <button type="button" id="shareMap" class="map-region"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>Copy map link</span></button>
+        </div>
+        <div id="shareFallback" hidden><label>Copy this map link<input id="shareUrl" readonly></label><button type="button" id="closeShare" aria-label="Close map link">×</button></div>
+        <span id="shareStatus" class="sr-only" role="status"></span>
+        <div class="map-pane">
+          <div id="eventMap" aria-label="Interactive hackathon map of India"></div>
+          <button id="resetMap" class="reset-map" type="button"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Fit India</button>
+          <section class="city-sheet" id="citySheet" aria-label="Selected city" hidden>
+            <div><span class="over">Selected city</span><h3 id="cityName"></h3><p id="citySummary"></p></div>
+            <button id="cityListings" type="button">Browse listings</button><button id="dismissCity" type="button" aria-label="Close city details">×</button>
+          </section>
+          <div id="mapStatus" role="status"></div>
+        </div>
+        <div class="map-caption"><span><i aria-hidden="true"></i> Open calls by city</span><span>Approximate city locations</span></div>
+      </section>
+      <section class="scout-panel" id="atlas-scout" aria-labelledby="scout-title">
+        <div class="scout-top"><span class="scout-badge"><svg class="icon" aria-hidden="true"><use href="#i-scout"/></svg></span><h2 id="scout-title">Atlas scout</h2><button type="button" class="scout-help" data-scout="Help" aria-label="Show scout commands">?</button></div>
+        <p class="scout-description">Filter the map or search the desks in plain English.</p>
+        <form id="scoutForm" role="search" aria-label="Ask the atlas scout">
+          <label class="sr-only" for="scoutPrompt">Map or website request</label>
+          <input type="text" id="scoutPrompt" maxlength="180" autocomplete="off" required placeholder="Try “Map Mumbai”">
+          <button type="submit" aria-label="Run scout request" title="Run scout request"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </form>
+        <div class="scout-examples" aria-label="Suggested scout requests">
+          <button type="button" data-scout="Show online events ending this week">Online this week</button>
+          <button type="button" data-scout="Find Andhra Pradesh opportunities">Andhra Pradesh</button>
+          <button type="button" data-scout="Show tech jobs">Tech jobs</button>
+        </div>
+        <p id="scoutReply" role="status"></p>
+      </section>
+      <section class="dispatch" aria-labelledby="directory-title">
+        <div class="directory-heading"><h2 id="directory-title">Event directory</h2><button type="button" id="clearAtlas">Clear filters</button></div>
+        <div class="atlas-filters">
+          <label class="search-field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search hackathons</span><input type="search" id="atlasSearch" placeholder="Event, city, or organizer"></label>
+          <label class="select-field"><span class="sr-only">Show opportunities</span><select id="mission"><option value="all">All opportunities</option><option value="ap">Andhra Pradesh first</option><option value="mapped">Mapped cities</option><option value="inperson">In person or hybrid</option><option value="offline">In person only</option><option value="hybrid">Hybrid only</option><option value="online">Online only</option></select></label>
+          <label class="select-field"><span class="sr-only">Event end date</span><select id="deadlineFilter"><option value="0">Any end date</option><option value="1">Next 24 hours</option><option value="7">Next 7 days</option><option value="30">Next 30 days</option></select></label>
+        </div>
+        <p id="scoutReport" aria-live="polite">Loading open listings…</p>
+        <div id="eventList" tabindex="0" aria-label="Hackathon listings"></div>
+        <p id="atlasTime" role="status">Checking Unstop…</p>
+      </section>
+    </section>
+<section id="tech-desk" class="desk-section" aria-labelledby="deskTitle" tabindex="-1">
+  <div class="desk-heading">
+    <div><p class="desk-kicker">The reading room</p><h2 id="deskTitle">Technology desk</h2></div>
+    <p class="desk-deck">India-based roles, programming contests, research and developer stories, direct from their publishers.</p>
+  </div>
+  <div class="desk-panel">
+    <div class="desk-toolbar">
+      <div class="desk-switches" role="group" aria-label="Technology desk category">
+        <button type="button" aria-pressed="true" data-category="Jobs">Jobs</button>
+        <button type="button" aria-pressed="false" data-category="Competitions">Competitions</button>
+        <button type="button" aria-pressed="false" data-category="Research">Research</button>
+        <button type="button" aria-pressed="false" data-category="Developer news">Developer news</button>
+      </div>
+      <label class="desk-native"><span>Category</span><select id="deskCategory"><option>Jobs</option><option>Competitions</option><option>Research</option><option>Developer news</option></select></label>
+      <label class="desk-search"><span class="desk-sr">Search technology listings</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="deskQuery" type="search" placeholder="Title, publisher or topic"></label>
+    </div>
+    <p id="deskStatus" class="desk-status" role="status">Checking listings…</p>
+    <div id="deskItems"></div>
+    <button id="deskMore" class="desk-more" type="button" hidden>Show more listings</button>
+  </div>
+  <details class="desk-provenance"><summary>About the sources and updates</summary><div><p>The atlas uses Leaflet and bundled Natural Earth geometry. The Rust tracker checks Unstop registrations three times an hour and places events at known city centres.</p><p>The technology desk checks Stripe Careers, Codeforces, Hugging Face Daily Papers and DEV Community every two hours. Papers are ranked by community votes among the sampled papers. Developer stories come from DEV’s weekly top feed.</p><p>The public board uses GitHub Issues. Self-hosted boards use SQLite and send updates as contributions arrive.</p><a href="https://github.com/Dineshjnld/India">Read the project documentation ↗</a></div></details>
+</section>
+<section id="projects" class="desk-section" aria-labelledby="boardTitle" tabindex="-1">
+  <div class="desk-heading"><div><p class="desk-kicker">Community workspace</p><h2 id="boardTitle">Project board</h2></div><p class="desk-deck">Find a problem worth solving, pick a first task and build with other contributors.</p></div>
+  <div class="board-layout">
+    <div class="board-panel">
+      <div class="board-controls">
+        <label class="desk-search"><span class="desk-sr">Search projects and skills</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Search projects or skills"></label>
+        <label class="board-region"><span class="desk-sr">Project region</span><select id="region"><option>All regions</option><option>Andhra Pradesh</option><option>India-wide</option></select></label>
+      </div>
+      <p class="desk-status" id="boardCount" role="status">Connecting to the board…</p>
+      <div id="board"></div><p id="status" class="desk-footnote" role="status"></p>
+    </div>
+    <article class="desk-feature" aria-labelledby="pilot">
+      <p class="desk-kicker">Featured project / 01</p><h3 id="pilot">Build IndiaMonitor together</h3>
+      <p>Turn a real problem from Andhra Pradesh into a student’s first open-source contribution.</p>
+      <div class="feature-task"><b>Your first task</b><p>Interview a problem owner, write a brief and agree on what a working solution would look like.</p></div>
+      <a href="https://github.com/Dineshjnld/India/issues/1">Claim a task on GitHub <span aria-hidden="true">↗</span></a>
+    </article>
+  </div>
+</section>
+<div class="desk-feeds">
+  <section id="opportunities" class="desk-feed-block" aria-labelledby="radarTitle">
+    <p class="desk-kicker">Opportunity radar</p><h2 id="radarTitle">Calendars &amp; open calls</h2>
+    <h3>India hackathons</h3><div id="hackathons">Checking hackathons…</div>
+    <h3>Upcoming competitions</h3><div id="contests">Checking competitions…</div>
+    <details class="desk-provenance"><summary>More organizer directories</summary><div class="directory-links"><a href="https://devfolio.co/hackathons">Devfolio hackathons ↗</a><a href="https://www.sih.gov.in/">Smart India Hackathon ↗</a><a href="https://innovateindia.mygov.in/">MyGov Innovate India ↗</a><a href="https://apsche.ap.gov.in/">APSCHE announcements ↗</a></div></details>
+  </section>
+  <section id="news" class="desk-feed-block" aria-labelledby="newsTitle"><p class="desk-kicker">From Hacker News</p><h2 id="newsTitle">Developer headlines</h2><div id="headlines">Checking stories…</div></section>
+</div>
+<section id="knowledge" class="desk-section" aria-labelledby="guideTitle" tabindex="-1">
+  <div class="desk-heading"><div><p class="desk-kicker">Hands-on learning</p><h2 id="guideTitle">Contributor field guide</h2></div><p class="desk-deck">Three starting points for working in public.</p></div>
+  <div class="field-guides">
+    <article><p class="desk-kicker">01 / Open source</p><h3>Make your first contribution</h3><p>Choose a brief, discuss one small change and open a pull request with evidence that it works.</p><a href="https://opensource.guide/how-to-contribute/">Read the guide ↗</a></article>
+    <article><p class="desk-kicker">02 / Collaboration</p><h3>Practice the GitHub workflow</h3><p>Try branches, commits and pull requests in a hands-on introductory exercise.</p><a href="https://github.com/skills/introduction-to-github">Start the exercise ↗</a></article>
+    <article><p class="desk-kicker">03 / Public data</p><h3>Investigate a dataset</h3><p>Check the publisher, update date, license and missing fields before building with government data.</p><a href="https://www.data.gov.in/">Explore Indian datasets ↗</a></article>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer wrap">
+    <a class="brand" href="#overview"><img src="compass.svg" width="27" height="27" alt="">IndiaMonitor</a>
+    <span>India’s community opportunity atlas</span>
+    <a id="source" href="https://github.com/Dineshjnld/India">Project source ↗</a>
+    <a href="#overview">Back to top ↑</a>
+  </footer>
+  <dialog id="editor" aria-labelledby="formTitle"><form id="entry">
+    <p class="kicker">COMMUNITY BOARD</p><h2 id="formTitle">Post a problem</h2>
+    <label>Display name<input name="author" autocomplete="nickname" maxlength="80" required></label>
+    <div id="projectFields">
+      <label>Project title<input name="title" maxlength="150"></label>
+      <label>Region<select name="region"><option>Andhra Pradesh</option><option>India-wide</option></select></label>
+      <label>Skills<input name="skills" maxlength="180"></label>
+      <label>First contribution<input name="task" maxlength="500"></label>
+    </div>
+    <label id="bodyLabel" for="bodyText">Problem statement</label><textarea id="bodyText" name="body" required maxlength="3000" rows="4"></textarea>
+    <small>Your submission is public. Display names are self-reported.</small>
+    <p id="formError" role="alert"></p>
+    <div class="form-actions"><button class="primary">Publish</button><button type="button" id="cancel">Cancel</button></div>
+  </form></dialog>
+</body>
+</html>
