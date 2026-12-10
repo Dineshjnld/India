@@ -49,8 +49,9 @@
   <main class="wrap">
     <section id="overview" aria-labelledby="atlas-title" class="atlas-head">
       <div class="hero-copy">
+        <p class="edition"><span aria-hidden="true"></span> India’s technology and collaboration directory</p>
         <h1 id="atlas-title">Opportunity atlas.</h1>
-        <p>Find hackathons by city or <a href="#projects">join a project and build with contributors across India</a>.</p>
+        <p>Discover hackathons across India and <a href="#projects">find a project to build together</a>.</p>
       </div>
       <dl class="atlas-stats" aria-label="Open hackathon statistics">
         <div><dt><svg class="icon" aria-hidden="true"><use href="#i-calls"/></svg>Open calls</dt><dd id="totalOpen">—</dd></div>
@@ -60,11 +61,14 @@
       <span id="connection" hidden></span>
     </section>
 
-    <div class="atlas-viewbar" role="group" aria-label="Atlas view" hidden id="atlasViewbar">
-      <button type="button" id="atlasMapView" aria-pressed="true">Map and listings</button>
-      <button type="button" id="atlasListView" aria-pressed="false">Listings only</button>
-    </div>
     <section id="live-map" tabindex="-1" aria-label="Hackathon atlas" class="atlas">
+      <div class="workspace-top">
+        <h2>Explore hackathons</h2>
+        <div class="atlas-viewbar" role="group" aria-label="Atlas view" hidden id="atlasViewbar">
+          <button type="button" id="atlasMapView" aria-pressed="true">Map and listings</button>
+          <button type="button" id="atlasListView" aria-pressed="false">Listings only</button>
+        </div>
+      </div>
       <section class="cartography" aria-labelledby="map-heading">
         <div class="map-toolbar"><div class="figure-title"><h2 id="map-heading">Hackathon map</h2></div>
           <button type="button" id="shareMap" class="map-region"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>Copy map link</span></button>
@@ -99,7 +103,7 @@
         <p id="scoutReply" role="status"></p>
       </section>
       <section class="dispatch" aria-labelledby="directory-title">
-        <div class="directory-heading"><h2 id="directory-title">Event directory</h2><button type="button" id="clearAtlas">Clear filters</button></div>
+        <div class="directory-heading"><h2 id="directory-title">Listings</h2><button type="button" id="clearAtlas">Clear filters</button></div>
         <div class="atlas-filters">
           <label class="search-field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search hackathons</span><input type="search" id="atlasSearch" placeholder="Event, city, or organizer"></label>
           <label class="select-field"><span class="sr-only">Show opportunities</span><select id="mission"><option value="all">All opportunities</option><option value="ap">Andhra Pradesh first</option><option value="mapped">Mapped cities</option><option value="inperson">In person or hybrid</option><option value="offline">In person only</option><option value="hybrid">Hybrid only</option><option value="online">Online only</option></select></label>

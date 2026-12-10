@@ -135,6 +135,7 @@ def check_edition(browser, url, public):
         command(page, "Map Mumbai")
         expect(page.locator("#eventList .event-card")).to_have_count(1)
         expect(page.locator("#eventList")).to_contain_text("Mumbai makers")
+        expect(page.locator("#eventMap .leaflet-rivers-pane svg")).to_be_attached()
         page.locator("#searchMapArea").click()
         expect(page.locator("#scoutReport")).to_contain_text("selected map area")
         assert "area=" in page.url

@@ -28,3 +28,5 @@ This is a set of 20 design references selected for relevance to IndiaMonitor. Th
 Both startup sites serve Next.js assets. Bangalore responses identify Vercel. Hyderabad responses identify Cloudflare at the edge. Those signals do not establish the private backend or mapping engine.
 
 IndiaMonitor keeps its local Leaflet renderer. The applied patterns are a map/list switch, explicit search of the visible area, source-linked results, and progressive place labels. Place labels use Natural Earth v5.1.2 populated places with the source and digest in `web/map-places.json`. They provide geographic context independently of listings and do not represent venue addresses or official boundaries.
+
+At regional zoom, the atlas also shows Natural Earth's generalized river centerlines. The selected regional features originate from the v5.1.2 1:50m rivers and lake centerlines layer. The pinned source and archive content digest are recorded in `web/map-rivers.json`.

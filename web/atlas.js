@@ -37,6 +37,23 @@ function setupMap() {
   map = L.map('eventMap', {scrollWheelZoom:false, minZoom:3, maxZoom:9, zoomSnap:0.25,
     maxBounds:[[-8,46],[48,114]], maxBoundsViscosity:1});
   map.attributionControl.setPrefix(false).addAttribution('<a href="https://www.naturalearthdata.com/">Natural Earth</a> · Leaflet');
+  map.createPane('rivers').style.zIndex = 403;
+  map.getPane('rivers').style.pointerEvents = 'none';
+  fetch('map-rivers.json').then(response => {
+    if (!response.ok) throw Error('River data unavailable');
+    return response.json();
+  }).then(data => {
+    const rivers = L.geoJSON(data, {
+      pane: 'rivers', interactive: false,
+      style: {color:'#4286ad', weight:1.15, opacity:.6}
+    });
+    function updateRivers() {
+      if (map.getZoom() >= 5) rivers.addTo(map);
+      else rivers.remove();
+    }
+    map.on('zoomend', updateRivers);
+    updateRivers();
+  }).catch(() => {});
   placeLayer = L.layerGroup().addTo(map);
   map.on('moveend', drawPlaces);
   fetch('map-places.json').then(response => {
@@ -54,16 +71,16 @@ function setupMap() {
     return r.json();
   }).then(data => {
     L.geoJSON(data, {interactive:false, style:({properties:p}) => p.boundary
-      ? {color:'#91a99d',weight:0.8,opacity:.95}
-      : {color:p.india ? '#53816a' : '#9bafa3', weight:p.india ? 1.45 : .8,
-         fillColor:p.india ? '#fff1cf' : '#e5e8d9', fillOpacity:1}
+      ? {color:'#81988d',weight:0.75,opacity:.87}
+      : {color:p.india ? '#446c66' : '#a9b8b1', weight:p.india ? 1.55 : .7,
+         fillColor:p.india ? '#fff5db' : '#e8ece3', fillOpacity:1}
     }).addTo(map);
   }).catch(() => {
     baseError = 'Geography unavailable. Use the directory for event locations.';
     mapStatus('');
   });
   // Graticules follow the projection and keep their positions when the map moves.
-  const grid = {color:'#5f8983', weight:.65, opacity:.25, dashArray:'2 5', interactive:false};
+  const grid = {color:'#5f8095', weight:.65, opacity:.17, dashArray:'2 5', interactive:false};
   map.createPane('graticule').style.zIndex = 405;
   for (let lat = -15; lat <= 55; lat += 5) L.polyline([[lat,33],[lat,125]], {...grid, pane:'graticule'}).addTo(map);
   for (let lon = 35; lon <= 125; lon += 5) L.polyline([[-17,lon],[58,lon]], {...grid, pane:'graticule'}).addTo(map);
