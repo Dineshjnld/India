@@ -1,0 +1,21 @@
+name: Refresh hackathon map
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,27,47 * * * *'
+permissions:
+  contents: write
+concurrency: hackathon-feed
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo run --locked --manifest-path tracker/Cargo.toml -- web/hackathon-map.json
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add web/hackathon-map.json
+          git diff --cached --quiet || git commit -m 'Refresh hackathon map listings'
+          git push
