@@ -1,0 +1,51 @@
+/* The atlas is drawn locally. Water, graticules and national boundaries remain visible without tiles. */
+#eventMap.leaflet-container {
+  position:absolute; inset:0; z-index:0;
+  background:#d7e8e5;
+  font-family:inherit;
+}
+#eventMap .leaflet-graticule-pane {pointer-events:none}
+#eventMap .geo-label {
+  margin:0; border:0; background:transparent; color:#62796b; pointer-events:none;
+  text-shadow:0 1px 1px #eff2e7,1px 0 1px #eff2e7; text-align:center;
+  font:600 9px/20px ui-monospace,Consolas,monospace; letter-spacing:.17em; white-space:nowrap;
+}
+#eventMap .geo-label.nation {font:600 16px/20px Georgia,serif;letter-spacing:.17em;color:#657866}
+#eventMap .geo-label.water {
+  color:#526f70; font:italic 13px/20px Georgia,serif; letter-spacing:.055em;
+  text-shadow:0 1px 1px #e5f0ed;
+}
+#eventMap .city-marker {
+  display:grid;place-items:center; box-sizing:border-box; border:2px solid #fffbef; border-radius:50%;
+  background:#ae481e;color:#fff8e8;font:700 12px/1 ui-monospace,Consolas,monospace;
+  box-shadow:0 0 0 3px #b45a292b,0 2px 5px #4b443c3b; text-align:center;
+}
+#eventMap .city-marker::after {content:"";position:absolute;inset:-5px;border-radius:50%}
+#eventMap .city-caption {
+  position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;
+  color:#2e463b;background:#fcfaf0d9;border-radius:2px;padding:1px 3px;
+  white-space:nowrap;font:600 11px/1.2 system-ui;
+}
+#eventMap .city-caption[data-side=right] {left:calc(100% + 6px)}
+#eventMap .city-caption[data-side=left] {right:calc(100% + 6px)}
+#eventMap .city-marker:is(:hover,.selected) {background:#663215;box-shadow:0 0 0 4px #cc7d4599}
+#eventMap .metro-cluster {outline:1px dashed #bc6934;outline-offset:2px;background:#96401b}
+#eventMap .leaflet-bar {overflow:hidden; border:1px solid #8fa9a1;box-shadow:0 2px 5px #284e4622;border-radius:5px}
+#eventMap .leaflet-bar a {display:grid;place-items:center; width:32px;height:32px;color:#214a43;background:#fffef6;font:600 20px/1 system-ui;text-decoration:none}
+#eventMap .leaflet-bar a:hover {background:#e6eee6}
+#eventMap .leaflet-bar a.leaflet-disabled {color:#81948c}
+#eventMap .leaflet-control-container .leaflet-top {top:5px}
+#eventMap .leaflet-control-attribution {padding:1px 5px;background:#f4f7eede;color:#4c6058;font:10px/1.3 system-ui}
+#eventMap .leaflet-control-attribution a {color:#31594b}
+#eventMap .leaflet-control-scale {margin:0 8px 4px}
+#eventMap .leaflet-control-scale-line {background:#fcfaf0b8;border-color:#45665a;color:#294b3e;font:10px/1 ui-monospace,monospace;text-shadow:none}
+#eventMap .leaflet-tooltip {background:#fffdf4;color:#25473c;border:1px solid #a5b4a6;padding:5px 8px;box-shadow:0 2px 8px #24443821;font:600 11px/1.3 system-ui}
+#eventMap :focus-visible {outline:3px solid #164d4f;outline-offset:2px}
+#eventMap .leaflet-bar a:focus-visible {outline-offset:-3px}
+#mapStatus:not(:empty) {position:absolute;left:12px;right:12px;top:auto;bottom:62px;z-index:1;width:fit-content;max-width:calc(100% - 24px);box-sizing:border-box;padding:7px 10px;border:1px solid #a7b6ab;border-radius:4px;background:#fffdf0;color:#3d514a;font:12px/1.45 system-ui}
+@media (max-width:520px) {
+  #eventMap .geo-label {font-size:8px}
+  #eventMap .geo-label.nation {font-size:14px}
+  #eventMap .geo-label.water {font-size:11px}
+  #eventMap .leaflet-control-scale {margin-bottom:1px}
+}
