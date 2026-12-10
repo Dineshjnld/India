@@ -32,3 +32,11 @@ The application uses Python, aiohttp, SQLite, native browser JavaScript and a pu
 [Visit IndiaMonitor](https://dineshjnld.github.io/indiamonitor/) or [join the founding project](https://github.com/Dineshjnld/India/issues/1). The public edition reads GitHub issues and technology news every two minutes while the tab is visible. Discussions and posting use GitHub accounts. Competition and hackathon links open the organizers’ calendars. The self-hosted service above supports immediate updates and direct submissions.
 
 To publish the static edition, copy web/* and briefs.json into a static site directory and add the data-public attribute to the html element in its index.html.
+
+## Live hackathon atlas
+
+The landing page pairs a zoomable Leaflet map with a source-linked list. Numbered pins group events by city centroid. Pick a pin to highlight its listings, or choose Locate on a card to zoom to the city. Online events and unresolved cities remain list entries. Location comes from organizer-supplied fields and the map indicates approximate city positions.
+
+The Rust scout checks up to three pages of Unstop results, validates registration and end times, deduplicates URLs, resolves known Indian cities and atomically publishes a snapshot. GitHub Actions schedules checks three times an hour. The dashboard fetches the latest snapshot every minute while visible, shows its timestamp, and excludes expired events. The Andhra Pradesh objective selects local opportunities first and switches to online alternatives when the filtered search finds none. This is a deterministic workflow. It does not register applicants or contact organizers.
+
+Run the scout with stable Rust, Cargo and curl using `cargo run --locked --manifest-path tracker/Cargo.toml -- web/hackathon-map.json`. Cartography uses Leaflet (BSD-2-Clause), CARTO tiles, OpenStreetMap contributors and a Natural Earth outline.
