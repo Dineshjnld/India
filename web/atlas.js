@@ -280,7 +280,29 @@ function reply() {
 el('scoutForm').addEventListener('submit',ev => {
   if (ev.defaultPrevented) return;
   ev.preventDefault();
-  const result = parseRequest(el('scoutPrompt').value);
+  const prompt = el('scoutPrompt').value.trim();
+  const comparison = /^compare\s+(.+?)\s+(?:and|vs\.?)\s+(.+?)\s*[?!.]?$/i.exec(prompt);
+  if (comparison) {
+    const output = el('scoutReply');
+    if (!snapshot) {
+      output.textContent = 'Wait for listings to load, then try again.';
+      return;
+    }
+    output.replaceChildren('Open listings by organizer-reported location. ');
+    for (const city of comparison.slice(1)) {
+      const place = city.trim();
+      const {items} = filterEvents(snapshot.events, {place});
+      const link = make('a', place + ' · ' + listingCount(items.length));
+      const url = new URL(location.pathname, location.origin);
+      url.searchParams.set('place', place);
+      url.hash = 'live-map';
+      link.href = url.href;
+      output.append(link, ' ');
+    }
+    if (el('atlasTime').dataset.state === 'stale') output.append('Using the last available snapshot.');
+    return;
+  }
+  const result = parseRequest(prompt);
   if (result.hint) {el('scoutReply').textContent=result.hint; return;}
   if (result.reset) {reset(); return;}
   choose(mission,result.mission); choose(deadline,result.days); search.value=result.query; place=result.place || '';

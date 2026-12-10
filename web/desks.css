@@ -96,3 +96,12 @@
   .board-controls,.desk-toolbar { display: grid; grid-template-columns: minmax(0,1fr) }
   .desk-native select,.board-region select { width: 100% }
 }
+.build-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 20px; padding: 20px clamp(16px, 3vw, 34px); background: #eef3e8; border: 1px solid #c8d9c8; border-inline-start: 4px solid var(--flag-green); border-radius: 8px }
+.build-strip > div { flex: 1 1 260px }
+.build-strip h2 { font-size: 1.8rem; margin-bottom: 3px }
+.build-strip p,#privacy p { color: var(--muted) }
+.build-strip a { font-weight: 650; font-size: .88rem }
+.build-strip .primary { padding: .65rem 1rem; border-radius: 6px; text-decoration: none }
+#privacy { max-width: 68ch }
+#privacy p { margin-block: 10px }
+#scoutReply a { display: inline-block; margin-inline-end: 7px }

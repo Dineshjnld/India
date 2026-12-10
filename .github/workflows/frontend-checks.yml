@@ -1,16 +1,8 @@
 name: Frontend checks
 on:
   pull_request:
-    paths-ignore:
-      - web/hackathon-map.json
-      - web/tech-desk.json
-      - '*.md'
   push:
     branches: [main]
-    paths-ignore:
-      - web/hackathon-map.json
-      - web/tech-desk.json
-      - '*.md'
 permissions:
   contents: read
 jobs:
@@ -23,6 +15,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - run: node scripts/check-feeds.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

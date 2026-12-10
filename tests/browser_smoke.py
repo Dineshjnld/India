@@ -129,6 +129,9 @@ def check_edition(browser, url, public):
         page.keyboard.press("/")
         expect(page.locator("#scoutPrompt")).to_be_focused()
 
+        command(page, "Compare Mumbai and Bengaluru")
+        expect(page.locator("#scoutReply a").first).to_have_text("Mumbai · 1 listing")
+        expect(page.locator("#scoutReply a").last).to_have_text("Bengaluru · 0 listings")
         command(page, "Map Mumbai")
         expect(page.locator("#eventList .event-card")).to_have_count(1)
         expect(page.locator("#eventList")).to_contain_text("Mumbai makers")

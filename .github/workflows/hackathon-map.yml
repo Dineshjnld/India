@@ -8,11 +8,13 @@ permissions:
 concurrency: hackathon-feed
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - run: cargo run --locked --manifest-path tracker/Cargo.toml -- web/hackathon-map.json
+      - run: node scripts/check-feeds.mjs
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
