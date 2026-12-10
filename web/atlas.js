@@ -19,6 +19,7 @@ const listingCount = n => n + (n === 1 ? ' listing' : ' listings');
 let snapshot, failedRefresh = false, busy = false, lastSignature = '', selected = '', map, markers;
 let groups = new Map(), pins = new Map(), shown = [], baseError = '', pendingRequest = false;
 let initialFit = true;
+let area, places = [], placeLayer;
 function mapStatus(message) {
   el('mapStatus').textContent = [baseError,message].filter(Boolean).join(' ');
 }
@@ -36,6 +37,12 @@ function setupMap() {
   map = L.map('eventMap', {scrollWheelZoom:false, minZoom:3, maxZoom:9, zoomSnap:0.25,
     maxBounds:[[-8,46],[48,114]], maxBoundsViscosity:1});
   map.attributionControl.setPrefix(false).addAttribution('<a href="https://www.naturalearthdata.com/">Natural Earth</a> · Leaflet');
+  placeLayer = L.layerGroup().addTo(map);
+  map.on('moveend', drawPlaces);
+  fetch('map-places.json').then(response => {
+    if (!response.ok) throw Error('Place labels unavailable');
+    return response.json();
+  }).then(data => {places = data.cities; drawPlaces();}).catch(() => {});
   fitIndia();
   map.on('zoomstart movestart', () => {initialFit = false;});
   map.on('resize', () => {if (initialFit) fitIndia();});
@@ -78,6 +85,50 @@ function setupMap() {
 }
 let labelFrame = 0;
 setupMap();
+
+function drawPlaces() {
+  if (!placeLayer) return;
+  placeLayer.clearLayers();
+  const zoom = map.getZoom();
+  if (zoom < 5.5 || el('live-map').classList.contains('list-only')) return;
+  const occupied = [];
+  for (const [lat, lon, name, rank] of places) {
+    if ((zoom < 6.5 && rank > 5) || !map.getBounds().contains([lat, lon])) continue;
+    const {x, y} = map.latLngToContainerPoint([lat, lon]);
+    if (occupied.some(([left, top]) => Math.abs(x - left) < 84 && Math.abs(y - top) < 22)) continue;
+    occupied.push([x, y]);
+    const label = make('span', name);
+    label.setAttribute('aria-hidden', 'true');
+    L.marker([lat, lon], {
+      interactive: false, keyboard: false, zIndexOffset: -1000,
+      icon: L.divIcon({className:'geo-label context-place', html:label, iconSize:[100,18], iconAnchor:[50,9]})
+    }).addTo(placeLayer);
+    if (occupied.length === 34) break;
+  }
+  scheduleLabels();
+}
+
+function setListView(listOnly) {
+  el('live-map').classList.toggle('list-only', listOnly);
+  el('atlasMapView').setAttribute('aria-pressed', String(!listOnly));
+  el('atlasListView').setAttribute('aria-pressed', String(listOnly));
+  if (!listOnly) {map.invalidateSize({pan:false}); drawPlaces();}
+}
+if (map) {
+  el('atlasViewbar').hidden = false;
+  el('searchMapArea').hidden = false;
+  el('atlasMapView').onclick = () => setListView(false);
+  el('atlasListView').onclick = () => setListView(true);
+  el('searchMapArea').onclick = () => {
+    area = map.getBounds();
+    updateFilters();
+  };
+  el('clearMapArea').onclick = () => {
+    area = null;
+    updateFilters();
+    (el('live-map').classList.contains('list-only') ? el('atlasListView') : el('searchMapArea')).focus();
+  };
+}
 
 function scheduleLabels() {
   cancelAnimationFrame(labelFrame);
@@ -141,6 +192,7 @@ el('dismissCity').onclick = () => {
   destination.focus({preventScroll:true});
 };
 function showOnMap(event) {
+  setListView(false);
   map.setView(event.point,7,viewOptions());
   selectCity(cityKey(event));
   el('cityListings').focus({preventScroll:true});
@@ -203,21 +255,34 @@ const params = new URLSearchParams(location.search);
 choose(mission, params.get('view')); choose(deadline,params.get('days'));
 search.value = (params.get('q') || '').slice(0,180);
 place = (params.get('place') || '').slice(0,180);
+const sharedArea = params.get('area')?.split(',').map(Number);
+if (map && sharedArea?.length === 4 && sharedArea.every(Number.isFinite)) {
+  const [south, west, north, east] = sharedArea;
+  if (south >= -8 && west >= 25 && north <= 55 && east <= 135 && south < north && west < east) {
+    area = L.latLngBounds([south, west], [north, east]);
+    map.fitBounds(area, {animate:false});
+  }
+}
 function saveView() {
   const url = new URL(location.href), s = state();
   for (const [k,v] of [['view',s.mission === 'all' ? '' : s.mission], ['q',s.query], ['days',s.days], ['place',s.place]])
     if (v) url.searchParams.set(k,v); else url.searchParams.delete(k);
+  if (area) {
+    url.searchParams.set('area', [area.getSouth(),area.getWest(),area.getNorth(),area.getEast()].map(n => n.toFixed(5)).join(','));
+  } else url.searchParams.delete('area');
   history.replaceState(null,'',url);
 }
-function isFiltered() {const s=state(); return Boolean(s.mission !== 'all' || s.days || s.query || s.place);}
+function isFiltered() {const s=state(); return Boolean(s.mission !== 'all' || s.days || s.query || s.place || area);}
 function reset() {
+  area = null;
   choose(mission,'all'); choose(deadline,0); search.value=''; place=''; el('scoutPrompt').value='';
   updateFilters(true); el('scoutReply').textContent='Filters cleared. Showing the national atlas.';
 }
 el('clearAtlas')?.addEventListener('click',reset);
 function render() {
   if (!snapshot) return;
-  const s = state(), {open,items,fallback} = filterEvents(snapshot.events,s);
+  const s = state(), {open,items:matches,fallback} = filterEvents(snapshot.events,s);
+  const items = area ? matches.filter(event => event.point && area.contains(event.point)) : matches;
   shown = items;
   el('totalOpen').textContent = open.length;
   el('totalCities').textContent = new Set(open.map(cityKey).filter(Boolean)).size;
@@ -227,7 +292,8 @@ function render() {
   el('atlasTime').textContent = (stale?'Last available check':'Source checked')+' · '+timeFormat.format(new Date(snapshot.checked))+' IST · Unstop';
   const mapped = items.filter(e => e.point).length;
   el('scoutReport').textContent = (fallback ? (items.length ? 'No local AP matches. Showing online alternatives. ' : 'No local AP or online matches. ') : '')+
-    listingCount(items.length)+(s.place ? ' in '+s.place : '')+' · '+mapped+' mapped'+(s.days ? ' · ending in '+(s.days === 1 ? '24 hours' : s.days+' days') : '')+' · earliest end first';
+    listingCount(items.length)+(area ? ' in the selected map area' : s.place ? ' in '+s.place : '')+' · '+mapped+' mapped'+(s.days ? ' · ending in '+(s.days === 1 ? '24 hours' : s.days+' days') : '')+' · earliest end first';
+  el('clearMapArea').hidden = !area;
   mapStatus(items.length && !mapped ? (items.every(e => e.mode === 'online') ? 'Online events have no map pins.' : 'These locations have no verified city coordinates.') : '');
   const list = el('eventList');
   const signature = JSON.stringify([items,isFiltered()]);
@@ -256,7 +322,7 @@ function render() {
   }
 }
 function fitResults() {
-  if (!map) return;
+  if (!map || area || el('live-map').classList.contains('list-only')) return;
   if (state().query && shown.some(e => e.point)) {
     map.fitBounds(L.latLngBounds(shown.filter(e=>e.point).map(e=>e.point)),{padding:[48,48],maxZoom:6,...viewOptions()});
     if (groups.size === 1) selectCity(groups.keys().next().value);
@@ -305,6 +371,8 @@ el('scoutForm').addEventListener('submit',ev => {
   const result = parseRequest(prompt);
   if (result.hint) {el('scoutReply').textContent=result.hint; return;}
   if (result.reset) {reset(); return;}
+  area = null;
+  if (map && result.place) setListView(false);
   choose(mission,result.mission); choose(deadline,result.days); search.value=result.query; place=result.place || '';
   updateFilters(true);
   if (snapshot) reply();

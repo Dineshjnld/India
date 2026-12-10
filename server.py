@@ -171,7 +171,7 @@ async def asset(request):
         "index.html", "compass.svg", "style.css", "site.js", "site-actions.js",
         "app.js", "public.js", "desk-ui.js", "desks.css", "tech-desk.js", "tech-desk.json",
         "atlas.js", "atlas.css", "scout.js", "map.css", "hackathon-map.json",
-        "basemap.json", "india-outline.json", "regional-map.json",
+        "basemap.json", "india-outline.json", "regional-map.json", "map-places.json",
     }:
         raise web.HTTPNotFound()
     return web.FileResponse(ROOT / "web" / name)

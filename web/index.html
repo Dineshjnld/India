@@ -60,6 +60,10 @@
       <span id="connection" hidden></span>
     </section>
 
+    <div class="atlas-viewbar" role="group" aria-label="Atlas view" hidden id="atlasViewbar">
+      <button type="button" id="atlasMapView" aria-pressed="true">Map and listings</button>
+      <button type="button" id="atlasListView" aria-pressed="false">Listings only</button>
+    </div>
     <section id="live-map" tabindex="-1" aria-label="Hackathon atlas" class="atlas">
       <section class="cartography" aria-labelledby="map-heading">
         <div class="map-toolbar"><div class="figure-title"><h2 id="map-heading">Hackathon map</h2></div>
@@ -70,6 +74,7 @@
         <div class="map-pane">
           <div id="eventMap" aria-label="Interactive hackathon map of India"></div>
           <button id="resetMap" class="reset-map" type="button"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Fit India</button>
+          <button type="button" id="searchMapArea" class="search-map-area" hidden>Search this map area</button>
           <section class="city-sheet" id="citySheet" aria-label="Selected city" hidden>
             <div><span class="over">Selected city</span><h3 id="cityName"></h3><p id="citySummary"></p></div>
             <button id="cityListings" type="button">Browse listings</button><button id="dismissCity" type="button" aria-label="Close city details">×</button>
@@ -101,6 +106,7 @@
           <label class="select-field"><span class="sr-only">Event end date</span><select id="deadlineFilter"><option value="0">Any end date</option><option value="1">Next 24 hours</option><option value="7">Next 7 days</option><option value="30">Next 30 days</option></select></label>
         </div>
         <p id="scoutReport" aria-live="polite">Loading open listings…</p>
+        <button type="button" id="clearMapArea" hidden>Clear map area filter</button>
         <div id="eventList" tabindex="0" aria-label="Hackathon listings"></div>
         <p id="atlasTime" role="status">Checking Unstop…</p>
       </section>
