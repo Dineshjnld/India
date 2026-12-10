@@ -1,0 +1,28 @@
+# IndiaMonitor
+
+An MIT-licensed, self-hosted collaboration dashboard for India and Andhra Pradesh. Students, developers, startups and government teams can publish problem statements, find first tasks, and discuss progress or share pull request links. Submission and discussion work without a GitHub account.
+
+## Run locally
+
+Requires Python 3.11 or later.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python server.py
+```
+
+Open http://localhost:3000. Use PORT to change the listening port and INDIAMONITOR_DB to choose the SQLite file. Run a single service instance with a persistent volume. If using a reverse proxy, enable HTTPS and allow unbuffered event streams. GitHub Pages supports static files only and cannot host this backend.
+
+## Live behavior
+
+A committed project or contribution wakes every connected browser through Server-Sent Events. On reconnect the client receives a fresh snapshot. The same stream distributes server-side feed updates: Hacker News every 60 seconds, upcoming Codeforces contests and open hackathons matching an India search on Devpost every five minutes. Each panel shows its last successful check. Feed failures retain the last successful result in memory. External publications control eligibility, deadlines, and source freshness.
+
+The board starts with three editorial briefs and supports search and region filters. Starter material, contributor guides, and official opportunity directories are curated. Contributors can propose improved briefs and learning resources via pull requests.
+
+## Project context
+
+[World Monitor](https://github.com/koala73/worldmonitor) inspired the regional overview. National counterparts include [Smart India Hackathon](https://www.sih.gov.in/) and [MyGov Innovate India](https://innovateindia.mygov.in/). In Andhra Pradesh, [APSCHE](https://apsche.ap.gov.in/) lists educational opportunities and hackathon announcements. [AP Police Innovation Hub](https://github.com/Dineshjnld/ap-innovate) describes an officer-focused innovation workflow.
+
+The application uses Python, aiohttp, SQLite, native browser JavaScript and a public-domain [Natural Earth](https://www.naturalearthdata.com/) basemap. External feeds have their own terms. Display names are self-reported. This initial version has no accounts, moderation queue or posting quotas. Size and load characteristics suit a small shared pilot; each stream sends the full board on change.

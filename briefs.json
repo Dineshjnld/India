@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Build a Telugu internship finder",
+    "region": "Andhra Pradesh",
+    "skills": "Accessibility, Telugu, Web",
+    "goal": "Students need a clear way to find verified internships in their district. Design a bilingual directory with source links and closing dates.",
+    "task": "Document three public opportunities, review the Telugu labels with a speaker, and sketch a mobile search screen."
+  },
+  {
+    "title": "Map step-free campus routes",
+    "region": "Andhra Pradesh",
+    "skills": "Mapping, UX, Open data",
+    "goal": "Help campus visitors find step-free routes using voluntarily submitted observations.",
+    "task": "Survey one public entrance and propose a data format that records slope, surface, and verification date."
+  },
+  {
+    "title": "Track public dataset freshness",
+    "region": "India-wide",
+    "skills": "Python, Data engineering",
+    "goal": "Help civic developers judge whether a public dataset is current enough for their application.",
+    "task": "Select one openly licensed dataset and write a check that compares its publication date with its stated update cycle."
+  }
+]
