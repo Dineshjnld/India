@@ -27,7 +27,11 @@ function render() {
       card.append(el('p',note.author+' · '+note.body));
     }
     const action = el('button','Add contribution');
-    action.onclick = () => openEditor(p.id);
+    action.onclick = () => {
+      if (p.url) location.assign(p.url);
+      else openEditor(p.id);
+    };
+    if (p.url) action.textContent='Discuss on GitHub ↗';
     card.append(action);
     board.append(card);
   }
@@ -104,6 +108,10 @@ function showFeed(id,feed) {
   }
   target.append(el('small',feed.status+(feed.checked?' · '+new Date(feed.checked*1000).toLocaleTimeString():'')));
 }
+if (document.documentElement.hasAttribute('data-public')) {
+  const {startPublic} = await import('./public.js');
+  startPublic({get, showFeed, setProjects(items){projects=items;render();}});
+} else {
 const events=new EventSource('/api/events');
 events.onmessage=event=>{
   const state=JSON.parse(event.data);
@@ -113,4 +121,5 @@ events.onmessage=event=>{
   $('status').textContent='Live board · '+projects.length+' projects';
 };
 events.onerror=()=>{$('connection').textContent='Reconnecting';$('status').textContent='Disconnected · retrying automatically';};
+}
 drawMap().catch(()=>{});

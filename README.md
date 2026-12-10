@@ -26,3 +26,9 @@ The board starts with three editorial briefs and supports search and region filt
 [World Monitor](https://github.com/koala73/worldmonitor) inspired the regional overview. National counterparts include [Smart India Hackathon](https://www.sih.gov.in/) and [MyGov Innovate India](https://innovateindia.mygov.in/). In Andhra Pradesh, [APSCHE](https://apsche.ap.gov.in/) lists educational opportunities and hackathon announcements. [AP Police Innovation Hub](https://github.com/Dineshjnld/ap-innovate) describes an officer-focused innovation workflow.
 
 The application uses Python, aiohttp, SQLite, native browser JavaScript and a public-domain [Natural Earth](https://www.naturalearthdata.com/) basemap. External feeds have their own terms. Display names are self-reported. This initial version has no accounts, moderation queue or posting quotas. Size and load characteristics suit a small shared pilot; each stream sends the full board on change.
+
+## Public edition
+
+[Visit IndiaMonitor](https://dineshjnld.github.io/indiamonitor/) or [join the founding project](https://github.com/Dineshjnld/India/issues/1). The public edition reads GitHub issues and technology news every two minutes while the tab is visible. Discussions and posting use GitHub accounts. Competition and hackathon links open the organizers’ calendars. The self-hosted service above supports immediate updates and direct submissions.
+
+To publish the static edition, copy web/* and briefs.json into a static site directory and add the data-public attribute to the html element in its index.html.
