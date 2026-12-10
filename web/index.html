@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f2">
+  <meta name="theme-color" content="#fff8ea">
   <meta name="description" content="Explore open hackathons across India, discover technology opportunities, and find an open-source project to join.">
   <title>IndiaMonitor — Opportunity atlas</title>
   <link rel="icon" type="image/svg+xml" href="compass.svg">
@@ -48,9 +48,8 @@
   <main class="wrap">
     <section id="overview" aria-labelledby="atlas-title" class="atlas-head">
       <div class="hero-copy">
-        <div class="kicker"><span class="kicker-line"></span> COMMUNITY FIELD GUIDE <span class="kicker-slash">/</span> INDIA</div>
-        <h1 id="atlas-title">Opportunity atlas<span>.</span></h1>
-        <p>Discover hackathons, tech jobs, and community projects across India.</p>
+        <h1 id="atlas-title">Opportunity atlas.</h1>
+        <p>Find hackathons by city, explore tech jobs, and join community projects across India.</p>
       </div>
       <dl class="atlas-stats" aria-label="Open hackathon statistics">
         <div><dt><svg class="icon" aria-hidden="true"><use href="#i-calls"/></svg>Open calls</dt><dd id="totalOpen">—</dd></div>
@@ -62,7 +61,7 @@
 
     <section id="live-map" tabindex="-1" aria-label="Hackathon atlas" class="atlas">
       <section class="cartography" aria-labelledby="map-heading">
-        <div class="map-toolbar"><div class="figure-title"><span class="fig-no">FIG. 01</span><h2 id="map-heading">Hackathon map</h2></div>
+        <div class="map-toolbar"><div class="figure-title"><h2 id="map-heading">Hackathon map</h2></div>
           <button type="button" id="shareMap" class="map-region"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>Copy map link</span></button>
         </div>
         <div id="shareFallback" hidden><label>Copy this map link<input id="shareUrl" readonly></label><button type="button" id="closeShare" aria-label="Close map link">×</button></div>
@@ -80,7 +79,7 @@
       </section>
       <section class="scout-panel" id="atlas-scout" aria-labelledby="scout-title">
         <div class="scout-top"><span class="scout-badge"><svg class="icon" aria-hidden="true"><use href="#i-scout"/></svg></span><h2 id="scout-title">Atlas scout</h2><button type="button" class="scout-help" data-scout="Help" aria-label="Show scout commands">?</button></div>
-        <p class="scout-description">Filter the map or search the desks in plain English.</p>
+        <p class="scout-description">Ask for a city, a deadline, or a topic.</p>
         <form id="scoutForm" role="search" aria-label="Ask the atlas scout">
           <label class="sr-only" for="scoutPrompt">Map or website request</label>
           <input type="text" id="scoutPrompt" maxlength="180" autocomplete="off" required placeholder="Try “Map Mumbai”">
